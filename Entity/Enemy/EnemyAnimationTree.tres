@@ -1,0 +1,72 @@
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://d01307iygkul3"]
+
+[sub_resource type="AnimationNodeAnimation" id="Attack01Animation"]
+animation = &"Attack01"
+
+[sub_resource type="AnimationNodeTimeScale" id="Attack01Speed"]
+
+[sub_resource type="AnimationNodeBlendTree" id="Attack01Blend"]
+nodes/Animation/node = SubResource("Attack01Animation")
+nodes/Animation/position = Vector2(0, 0)
+nodes/attack_speed/node = SubResource("Attack01Speed")
+nodes/attack_speed/position = Vector2(0, 0)
+node_connections = [&"output", 0, &"attack_speed", &"attack_speed", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="Attack02Animation"]
+animation = &"Attack02"
+
+[sub_resource type="AnimationNodeTimeScale" id="Attack02Speed"]
+
+[sub_resource type="AnimationNodeBlendTree" id="Attack02Blend"]
+nodes/Animation/node = SubResource("Attack02Animation")
+nodes/Animation/position = Vector2(0, 0)
+nodes/attack_speed/node = SubResource("Attack02Speed")
+nodes/attack_speed/position = Vector2(0, 0)
+node_connections = [&"output", 0, &"attack_speed", &"attack_speed", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="Attack03Animation"]
+animation = &"Attack03"
+
+[sub_resource type="AnimationNodeTimeScale" id="Attack03Speed"]
+
+[sub_resource type="AnimationNodeBlendTree" id="Attack03Blend"]
+nodes/Animation/node = SubResource("Attack03Animation")
+nodes/Animation/position = Vector2(0, 0)
+nodes/attack_speed/node = SubResource("Attack03Speed")
+nodes/attack_speed/position = Vector2(0, 0)
+node_connections = [&"output", 0, &"attack_speed", &"attack_speed", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="DeathAnimation"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeAnimation" id="HurtAnimation"]
+animation = &"Hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="IdleAnimation"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="RunAnimation"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="StartIdle"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="Manual"]
+
+[resource]
+states/Attack01/node = SubResource("Attack01Blend")
+states/Attack01/position = Vector2(440, 230)
+states/Attack02/node = SubResource("Attack02Blend")
+states/Attack02/position = Vector2(640, 230)
+states/Attack03/node = SubResource("Attack03Blend")
+states/Attack03/position = Vector2(240, 380)
+states/Death/node = SubResource("DeathAnimation")
+states/Death/position = Vector2(240, 230)
+states/Hurt/node = SubResource("HurtAnimation")
+states/Hurt/position = Vector2(640, 80)
+states/Idle/node = SubResource("IdleAnimation")
+states/Idle/position = Vector2(240, 80)
+states/Run/node = SubResource("RunAnimation")
+states/Run/position = Vector2(440, 80)
+states/Start/position = Vector2(40, 80)
+transitions = ["Start", "Idle", SubResource("StartIdle"), "Idle", "Run", SubResource("Manual"), "Run", "Idle", SubResource("Manual"), "Idle", "Attack01", SubResource("Manual"), "Idle", "Attack02", SubResource("Manual"), "Idle", "Attack03", SubResource("Manual"), "Run", "Attack01", SubResource("Manual"), "Run", "Attack02", SubResource("Manual"), "Run", "Attack03", SubResource("Manual"), "Idle", "Hurt", SubResource("Manual"), "Idle", "Death", SubResource("Manual"), "Run", "Hurt", SubResource("Manual"), "Run", "Death", SubResource("Manual"), "Attack01", "Hurt", SubResource("Manual"), "Attack01", "Death", SubResource("Manual"), "Attack02", "Hurt", SubResource("Manual"), "Attack02", "Death", SubResource("Manual"), "Attack03", "Hurt", SubResource("Manual"), "Attack03", "Death", SubResource("Manual"), "Attack01", "Idle", SubResource("Manual"), "Attack01", "Run", SubResource("Manual"), "Attack02", "Idle", SubResource("Manual"), "Attack02", "Run", SubResource("Manual"), "Attack03", "Idle", SubResource("Manual"), "Attack03", "Run", SubResource("Manual"), "Hurt", "Idle", SubResource("Manual"), "Hurt", "Run", SubResource("Manual"), "Hurt", "Death", SubResource("Manual")]

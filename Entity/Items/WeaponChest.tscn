@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entity/Items/WeaponPickup.tscn" id="1_pickup"]
+[ext_resource type="Script" path="res://Entity/Items/WeaponChest.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://asset/Weapons/weapon_chest.png" id="3_chest"]
+
+[node name="WeaponChest" instance=ExtResource("1_pickup")]
+script = ExtResource("2_script")
+
+[node name="Icon" parent="." index="0"]
+position = Vector2(0, -8)
+scale = Vector2(1, 1)
+texture = ExtResource("3_chest")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)

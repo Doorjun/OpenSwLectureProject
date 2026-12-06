@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3 uid="uid://b8qpigrf2inhd"]
+
+[ext_resource type="Script" uid="uid://b7h61k4hdm6wu" path="res://Entity/Items/WeaponItemData.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://c64yyqsk85wbu" path="res://Entity/Player/Weapon/WoodHammer.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://bs4ik57cq3bjg" path="res://asset/PixelCrawler/Weapons/Wood/WoodHammer.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+display_name = "나무 망치"
+icon = ExtResource("3")
+weapon_scene = ExtResource("2")

@@ -1,0 +1,89 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cmcxo8a5iucr"]
+
+[sub_resource type="Animation" id="Attack04"]
+resource_name = "Attack04"
+length = 6.1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.9, 3.8, 6.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [3, 1],
+"method": &"boss_pattern_event_for"
+}, {
+"args": [3, 2],
+"method": &"boss_pattern_event_for"
+}, {
+"args": [&"Attack04"],
+"method": &"finish_hand_action"
+}]
+}
+
+[sub_resource type="Animation" id="Attack05"]
+resource_name = "Attack05"
+length = 6.75
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(2.6, 3.4, 4.2, 5, 5.8, 6.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [4, 0],
+"method": &"boss_pattern_event_for"
+}, {
+"args": [4, 1],
+"method": &"boss_pattern_event_for"
+}, {
+"args": [4, 2],
+"method": &"boss_pattern_event_for"
+}, {
+"args": [4, 3],
+"method": &"boss_pattern_event_for"
+}, {
+"args": [4, 4],
+"method": &"boss_pattern_event_for"
+}, {
+"args": [&"Attack05"],
+"method": &"finish_hand_action"
+}]
+}
+
+[sub_resource type="Animation" id="Attack06"]
+resource_name = "Attack06"
+length = 5.95
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.9, 3.8, 5.95),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [5, 1],
+"method": &"boss_pattern_event_for"
+}, {
+"args": [5, 2],
+"method": &"boss_pattern_event_for"
+}, {
+"args": [&"Attack06"],
+"method": &"finish_hand_action"
+}]
+}
+
+[resource]
+_data = {
+&"Attack04": SubResource("Attack04"),
+&"Attack05": SubResource("Attack05"),
+&"Attack06": SubResource("Attack06")
+}

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entity/Enemy/Projectiles/EnemyProjectile.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://asset/Bullet_Circle.png" id="2_texture"]
+
+[sub_resource type="CircleShape2D" id="HitShape"]
+radius = 5.0
+
+[node name="EnemyCircle" instance=ExtResource("1_base")]
+
+[node name="Visual" parent="." index="1"]
+rotation = 0.0
+
+[node name="Sprite2D" parent="Visual" index="0"]
+texture = ExtResource("2_texture")
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+shape = SubResource("HitShape")

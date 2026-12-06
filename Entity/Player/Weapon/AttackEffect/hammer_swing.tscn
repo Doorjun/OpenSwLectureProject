@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entity/Effects/HeavyBluntHit.tscn" id="hit_effect"]
+[ext_resource type="Script" path="res://Entity/Player/Weapon/AttackEffect/AttackEffect.gd" id="1_3ps0g"]
+[ext_resource type="Texture2D" path="res://asset/Effect/wood_hammer_attacks.png" id="2_sheet"]
+
+[sub_resource type="AtlasTexture" id="Atlas_0"]
+atlas = ExtResource("2_sheet")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_1"]
+atlas = ExtResource("2_sheet")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_2"]
+atlas = ExtResource("2_sheet")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_3"]
+atlas = ExtResource("2_sheet")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_4"]
+atlas = ExtResource("2_sheet")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_5"]
+atlas = ExtResource("2_sheet")
+region = Rect2(320, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3xd07"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("Atlas_0")}, {"duration": 1.0, "texture": SubResource("Atlas_1")}, {"duration": 1.0, "texture": SubResource("Atlas_2")}, {"duration": 1.0, "texture": SubResource("Atlas_3")}, {"duration": 1.0, "texture": SubResource("Atlas_4")}, {"duration": 1.0, "texture": SubResource("Atlas_5")}], "loop": false, "name": &"play", "speed": 20.0}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(42, 34)
+
+[sub_resource type="Animation" id="Animation_tnudv"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_3ps0g"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_h0ya3"]
+resource_name = "play"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:monitoring")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.18),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("AnimatedSprite2D:visible")
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0l4pw"]
+_data = {
+&"RESET": SubResource("Animation_tnudv"),
+&"deactive": SubResource("Animation_3ps0g"),
+&"play": SubResource("Animation_h0ya3")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tnudv"]
+animation = &"deactive"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h0ya3"]
+animation = &"play"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_0l4pw"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_jb272"]
+graph_offset = Vector2(-297.33334, 61.333332)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_h0ya3")
+nodes/Animation/position = Vector2(-53.333332, 146.66667)
+nodes/attack_speed/node = SubResource("AnimationNodeTimeScale_0l4pw")
+nodes/attack_speed/position = Vector2(120, 120)
+node_connections = [&"output", 0, &"attack_speed", &"attack_speed", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5qwgu"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_42cj5"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s4sns"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_3xd07"]
+states/Start/position = Vector2(140, 84.61728)
+states/deactive/node = SubResource("AnimationNodeAnimation_tnudv")
+states/deactive/position = Vector2(290, 86.666664)
+states/play/node = SubResource("AnimationNodeBlendTree_jb272")
+states/play/position = Vector2(415.33334, 82)
+transitions = ["Start", "deactive", SubResource("AnimationNodeStateMachineTransition_5qwgu"), "deactive", "play", SubResource("AnimationNodeStateMachineTransition_42cj5"), "play", "deactive", SubResource("AnimationNodeStateMachineTransition_s4sns")]
+
+[node name="HammerEffect" type="Area2D" unique_id=88544268]
+collision_layer = 0
+collision_mask = 16
+monitoring = false
+monitorable = false
+script = ExtResource("1_3ps0g")
+hit_effect_scene = ExtResource("hit_effect")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1130223711]
+sprite_frames = SubResource("SpriteFrames_3xd07")
+animation = &"play"
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2108557428]
+shape = SubResource("RectangleShape2D_hit")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1774725753]
+libraries/ = SubResource("AnimationLibrary_0l4pw")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=976390626]
+active = false
+tree_root = SubResource("AnimationNodeStateMachine_3xd07")
+anim_player = NodePath("../AnimationPlayer")
+parameters/play/attack_speed/scale = 1.0
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

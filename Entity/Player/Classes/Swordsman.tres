@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PlayerClassData" format=3 uid="uid://tnf7tm3cwdnx"]
+
+[ext_resource type="Script" uid="uid://chndodxr55mfx" path="res://Entity/Player/PlayerClassData.gd" id="1_class"]
+[ext_resource type="PackedScene" uid="uid://dldbg0micajd" path="res://Entity/Player/Weapon/Sword.tscn" id="2_dvo8l"]
+[ext_resource type="Resource" path="res://Entity/Player/Skills/SkySlash.tres" id="skill"]
+
+[resource]
+script = ExtResource("1_class")
+display_name = "검사"
+description = "검으로 싸웁니다. Q: 천공 베기(힘 500%, 탄막 차단, 재사용 8초). 대시 후 1초 안에 근접 공격을 맞히면 스태미나를 0.5 회복합니다."
+class_skill = ExtResource("skill")
+starting_weapon = ExtResource("2_dvo8l")
+dash_hit_window = 1.0
+dash_hit_refund = 0.5

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entity/Items/ExperiencePickup.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://Entity/Items/Effects/GoldCoin.svg" id="2"]
+[ext_resource type="Texture2D" path="res://Entity/Items/Effects/GoldGlow.tres" id="3"]
+
+[node name="GoldPickup" instance=ExtResource("1")]
+is_gold = true
+
+[node name="Glow" parent="." index="0"]
+texture = ExtResource("3")
+
+[node name="Icon" parent="." index="1"]
+texture = ExtResource("2")
+scale = Vector2(1, 1)

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://Entity/StatusEffects/Bleed.gd" id="1"]
+
+[resource]
+resource_name = "톱니날 출혈"
+script = ExtResource("1")
+duration = 6.0
+tick_interval = 0.5

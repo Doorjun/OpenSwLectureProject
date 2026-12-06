@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="검사와 궁수로 던전을 탐험하고, 무기와 증강을 조합하는 Godot 2D 액션 로그라이크 Ashen Depths.">
+  <title>Ashen Depths</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">본문으로 건너뛰기</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./">Ashen Depths</a>
+    <nav aria-label="주 메뉴">
+      <a href="#gameplay">게임 소개</a>
+      <a href="#play">조작</a>
+      <a href="#growth">성장</a>
+      <a href="#enemies">적</a>
+      <a href="#stages">스테이지</a>
+      <a href="credits.html">크레딧</a>
+    </nav>
+  </header>
+  <main id="content" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">2D 액션 로그라이크</p>
+        <h1 id="title">Ashen<br>Depths</h1>
+        <p class="lead">검사와 궁수 중 한 직업을 골라 던전에 들어갑니다. 전투에서 얻은 무기와 증강으로 빌드를 키우고, 보스를 쓰러뜨려 다음 층으로 내려갑니다.</p>
+        <a class="button" href="#play">Godot에서 실행하기</a>
+      </div>
+      <div class="map" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </section>
+    <section id="gameplay" class="section" aria-labelledby="gameplay-title">
+      <h2 id="gameplay-title">던전에서 살아남기</h2>
+      <div class="grid">
+        <article>
+          <h3>검사</h3>
+          <p>시작 장비는 검이며 최대 체력은 100, 최대 스태미나는 3입니다. 대시 후 1초 안에 근접 공격을 맞히면 스태미나를 0.5 회복합니다.</p>
+          <p><strong>천공 베기 · 재사용 8초.</strong> 전방 부채꼴 범위의 적에게 힘의 500%에 해당하는 물리 피해를 주고, 범위 안의 적 투사체를 지웁니다. 벽 너머의 적에게는 닿지 않습니다.</p>
+        </article>
+        <article>
+          <h3>궁수</h3>
+          <p>시작 장비는 나무 활이며 최대 체력은 85, 최대 스태미나는 3입니다. 활로 거리를 두고 공격할 수 있습니다.</p>
+          <p><strong>민트 크로스 돌진 · 재사용 12초.</strong> 시전 중 무적 상태로 전방을 가로지르며 힘의 300%에 해당하는 물리 피해를 줍니다. 이 스킬의 직접 타격으로 적을 처치하면 즉시 다시 사용할 수 있습니다.</p>
+        </article>
+      </div>
+    </section>
+    <section id="play" class="section" aria-labelledby="play-title">
+      <h2 id="play-title">실행과 조작</h2>
+      <p><a href="https://github.com/Doorjun/roguelike-project">GitHub 저장소</a>를 내려받고 Godot 4.7 에디터에서 <code>project.godot</code>을 연 다음 <kbd>F5</kbd>를 누르세요. 타이틀 메뉴에서 직업을 고르면 던전에 입장합니다.</p>
+      <dl class="controls">
+        <div><dt>이동</dt><dd><kbd>WASD</kbd> / 방향키</dd></div>
+        <div><dt>조준과 공격</dt><dd>마우스로 조준하고 왼쪽 버튼으로 공격</dd></div>
+        <div><dt>대시</dt><dd><kbd>Space</kbd> · 이동 입력 방향으로 대시. 이동 입력이 없으면 커서 방향 사용</dd></div>
+        <div><dt>직업 스킬</dt><dd><kbd>Q</kbd> · 스킬의 재사용 대기시간은 HUD에 표시</dd></div>
+        <div><dt>상호작용</dt><dd><kbd>E</kbd> · 무기 줍기, 상자 열기, 차원 포털 사용</dd></div>
+        <div><dt>던전 지도</dt><dd><kbd>Tab</kbd></dd></div>
+        <div><dt>능력치</dt><dd><kbd>V</kbd></dd></div>
+        <div><dt>일시정지</dt><dd><kbd>Esc</kbd></dd></div>
+      </dl>
+      <p>대시는 스태미나를 소모합니다. 뼈 대도끼처럼 차지 공격이 가능한 무기는 마우스 왼쪽 버튼을 누르고 있다가 놓아 공격합니다. <kbd>Tab</kbd>으로 연 지도에서는 전투 중이 아닐 때 방문한 방을 클릭해 빠르게 이동할 수 있습니다.</p>
+    </section>
+    <section id="growth" class="section" aria-labelledby="growth-title">
+      <h2 id="growth-title">성장과 장비</h2>
+      <div class="grid">
+        <article>
+          <h3>경험치와 증강</h3>
+          <p>적을 처치하고 떨어진 경험치 구슬을 모읍니다. 첫 레벨업에는 경험치 100이 필요하며, 다음 레벨에 필요한 양은 레벨마다 25씩 늘어납니다. 레벨이 오르면 세 가지 증강 중 하나를 고릅니다.</p>
+          <p>증강에는 일반·희귀·유니크·전설 등급이 있습니다. 최대 체력, 공격 속도, 치명타, 생명력 흡수 등 수치를 올리거나 공격에 출혈과 중독 같은 지속 피해를 더할 수 있습니다.</p>
+        </article>
+        <article>
+          <h3>무기와 보상</h3>
+          <p>일반 전투방을 정리하면 일정 확률로 무기 상자가 나옵니다. 보스방의 황금 무기 상자는 서로 다른 무기 세 가지를 제시하며, 그중 하나를 고를 수 있습니다. 무기를 바꿔도 선택한 직업의 <kbd>Q</kbd> 스킬은 유지됩니다.</p>
+          <p>보상 목록에는 대검, 활, 망치, 도끼, 건틀릿, 단검, 창과 랜스 계열 무기 16종이 있습니다. 화염 대검, 정령활, 천둥 망치, 뼈 대도끼, 아이언 피스트, 성스러운 랜스처럼 서로 다른 공격을 쓰는 무기도 포함됩니다.</p>
+        </article>
+      </div>
+      <h3>능력치와 전투 HUD</h3>
+      <p>HUD에서 체력, 스태미나, 경험치와 직업 스킬의 재사용 대기시간을 볼 수 있습니다. <kbd>V</kbd> 능력치 창은 이동 속도와 스태미나 회복 속도, 공격 속도와 범위, 물리·마법·고정 공격력과 방어력, 치명타 확률과 피해, 관통력과 투사체 관통 횟수, 생명력 흡수를 보여 줍니다.</p>
+    </section>
+    <section id="enemies" class="section" aria-labelledby="enemies-title">
+      <h2 id="enemies-title">일반 적과 전투 AI</h2>
+      <table>
+        <caption>던전 적의 기본 수치 · 층별 보정 적용 전</caption>
+        <thead><tr><th scope="col">적</th><th scope="col">공격</th><th scope="col">체력</th><th scope="col">경험치</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">병사</th><td>화살을 쏘는 원거리형</td><td>90</td><td>25</td></tr>
+          <tr><th scope="row">오크</th><td>접근해 여러 근접 모션으로 공격</td><td>150</td><td>35</td></tr>
+          <tr><th scope="row">데몬</th><td>플레이어를 추적해 근접 공격</td><td>110</td><td>40</td></tr>
+          <tr><th scope="row">핏빛 괴물</th><td>두 가지 공격 모션을 쓰는 근접형</td><td>220</td><td>50</td></tr>
+        </tbody>
+      </table>
+      <p>적은 방에 배치된 생성 지점에서 등장합니다. LimboAI 행동 트리와 던전 내비게이션을 사용해 플레이어를 탐지하고, 종류에 따라 접근하거나 거리를 조절합니다. 근접과 원거리 적은 공격 순서를 공유하므로 무리가 한꺼번에 공격에 들어가는 상황을 줄입니다. 공격에 따라 준비 동작이나 바닥 경고가 먼저 나오며, 실제 타격 판정은 공격 애니메이션에 맞춰 발생합니다.</p>
+    </section>
+    <section id="stages" class="section" aria-labelledby="stages-title">
+      <h2 id="stages-title">스테이지와 보스</h2>
+      <ol class="progression">
+        <li><strong>던전 입장.</strong> 시드에 따라 제작된 방과 복도를 배치합니다. 현재 던전 설정은 시작방과 보스방을 포함해 7개 방을 사용합니다. 생성 과정에서 방과 복도가 연결되는지 검증합니다.</li>
+        <li><strong>전투방 탐색.</strong> 전투방에 들어가면 적이 나타나고 출입구가 잠깁니다. 적을 모두 처치하면 문이 다시 열리고, 확률에 따라 무기 상자가 추가로 등장합니다.</li>
+        <li><strong>보스전.</strong> 보스방에 입장하면 인트로가 재생되고 보스전이 시작됩니다. 홀수 층에는 데몬 보스, 짝수 층에는 스켈레톤 보스가 등장합니다.</li>
+        <li><strong>보상과 다음 층.</strong> 보스를 쓰러뜨리고 방을 정리하면 황금 무기 상자와 차원 포털이 생성됩니다. 포털 근처에서 <kbd>E</kbd>를 누르면 새 시드로 생성된 다음 층의 시작방으로 이동합니다. 장비, 레벨, 증강과 현재 체력은 이어지며, 적의 체력과 주요 공격 능력치에는 층마다 1.2배씩 누적 보정이 적용됩니다.</li>
+        <li><strong>사망과 재도전.</strong> 게임 오버 화면에서 직업과 레벨, 생존 시간, 클리어한 방 수를 확인합니다. 다시 도전하면 같은 직업으로 1층부터 새로 시작하거나 타이틀로 돌아갈 수 있습니다.</li>
+      </ol>
+      <div class="grid">
+        <article>
+          <h3>데몬 보스 · 홀수 층</h3>
+          <p>쌍검을 든 보스로 플레이어를 추적하다 다섯 패턴을 사용합니다. 쌍검 검기, 십자 내려찍기, 균열 삼연 돌진, 회전 검기, 핏빛 가시가 있으며 돌진 경로와 바닥 위험 구역에 경고가 표시됩니다.</p>
+        </article>
+        <article>
+          <h3>스켈레톤 보스 · 짝수 층</h3>
+          <p>머리와 양손을 공격할 수 있으며 체력은 하나를 공유합니다. 양손은 서로 다른 패턴을 동시에 실행할 수 있습니다. 오른손은 연속 내려찍기, 추적 레이저, 부채꼴 탄막을 사용하고 왼손은 추적 내려찍기, 충전 충격파, 연속 휩쓸기를 사용합니다.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <a href="https://github.com/Doorjun/roguelike-project">GitHub 저장소</a>
+    <a href="credits.html">오픈소스 및 에셋 크레딧</a>
+  </footer>
+</body>
+</html>

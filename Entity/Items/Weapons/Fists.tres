@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://cpnd75si7g7jr"]
+
+[ext_resource type="Script" uid="uid://b7h61k4hdm6wu" path="res://Entity/Items/WeaponItemData.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://28ukmb0ekfjc" path="res://Entity/Player/Weapon/Hand.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://c47cb3h6qxn3b" path="res://asset/PixelCrawler/Weapons/Hands/Hands.png" id="3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 16, 16)
+
+[resource]
+script = ExtResource("1")
+display_name = "건틀릿"
+icon = SubResource("AtlasTexture_icon")
+weapon_scene = ExtResource("2")

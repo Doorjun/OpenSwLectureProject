@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="Gradient_puff"]
+offsets = PackedFloat32Array(0, 0.48, 1)
+colors = PackedColorArray(1, 1, 1, 0.94, 1, 1, 1, 0.68, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_puff"]
+gradient = SubResource("Gradient_puff")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.32, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[node name="PoisonBurst" type="CPUParticles2D"]
+z_index = 3
+emitting = false
+one_shot = true
+amount = 9
+lifetime = 0.55
+explosiveness = 0.88
+texture = SubResource("Texture_puff")
+emission_shape = 1
+emission_sphere_radius = 5.0
+direction = Vector2(0, -1)
+spread = 48.0
+gravity = Vector2(0, -24)
+initial_velocity_min = 10.0
+initial_velocity_max = 26.0
+scale_amount_min = 0.25
+scale_amount_max = 0.65
+color = Color(0.69, 0.27, 0.98, 1)
+color_ramp = SubResource("Gradient_fade")

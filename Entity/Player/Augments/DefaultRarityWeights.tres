@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://Entity/Player/Augments/AugmentRarityWeights.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+common = 50.0
+rare = 30.0
+unique = 15.0
+legendary = 5.0

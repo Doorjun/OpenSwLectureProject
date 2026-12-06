@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://8t2418efos1k"]
+
+[ext_resource type="PackedScene" uid="uid://c06hmyeg0hert" path="res://Entity/Entity.tscn" id="1_entity"]
+[ext_resource type="Script" uid="uid://br1c57doff6tw" path="res://Entity/Player/Player.gd" id="2_1bxdy"]
+[ext_resource type="SpriteFrames" uid="uid://b5ud7cmtop7k5" path="res://Entity/Player/Classes/KnightFrames.tres" id="5_3xy24"]
+[ext_resource type="PackedScene" uid="uid://lqbtdj782yls" path="res://Entity/Player/UI/PlayerHUD.tscn" id="8_hud"]
+[ext_resource type="PackedScene" uid="uid://c64yyqsk85wbu" path="res://Entity/Player/Weapon/WoodHammer.tscn" id="9_mxhgp"]
+[ext_resource type="Texture2D" uid="uid://caqoja64qtnaq" path="res://asset/Light/Ligt/512x512/512x512 textures (8).png" id="10_awppf"]
+[ext_resource type="AudioStream" uid="uid://bbuticvmc7jao" path="res://Audio/Sources/kenney_impact-sounds/Audio/impactSoft_heavy_000.ogg" id="audio_death_sound"]
+[ext_resource type="AudioStream" uid="uid://c38n2lmejmrfx" path="res://Audio/Sources/kenney_impact-sounds/Audio/impactPunch_medium_003.ogg" id="audio_hit_sound"]
+[ext_resource type="AnimationLibrary" uid="uid://fenpy6rhfb3u" path="res://Entity/Player/PlayerAnimations.tres" id="body_animations"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mxhgp"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ikwxb"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vk8em"]
+animation = &"Idle_Back"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u6uve"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3xy24"]
+animation = &"Run_Back"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_locomotion"]
+min_space = Vector2(0, 0)
+x_label = "Idle / Run"
+y_label = "Front / Back"
+blend_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_ikwxb")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_0/name = &"0"
+blend_point_1/node = SubResource("AnimationNodeAnimation_vk8em")
+blend_point_1/pos = Vector2(0, 1)
+blend_point_1/name = &"1"
+blend_point_2/node = SubResource("AnimationNodeAnimation_u6uve")
+blend_point_2/pos = Vector2(1, 0)
+blend_point_2/name = &"2"
+blend_point_3/node = SubResource("AnimationNodeAnimation_3xy24")
+blend_point_3/pos = Vector2(1, 1)
+blend_point_3/name = &"3"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_start"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_death"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_cretm"]
+states/Death/node = SubResource("AnimationNodeAnimation_mxhgp")
+states/Death/position = Vector2(540, 100)
+states/Locomotion/node = SubResource("AnimationNodeBlendSpace2D_locomotion")
+states/Locomotion/position = Vector2(320, 100)
+states/Start/position = Vector2(120, 100)
+transitions = ["Start", "Locomotion", SubResource("AnimationNodeStateMachineTransition_start"), "Locomotion", "Death", SubResource("AnimationNodeStateMachineTransition_death")]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ie6l6"]
+
+[node name="Player" unique_id=350737413 node_paths=PackedStringArray("equipped_weapon") instance=ExtResource("1_entity")]
+position = Vector2(-4, 0)
+script = ExtResource("2_1bxdy")
+class_data = null
+experience_pickups_per_second = 8.0
+dash_speed = 550.0
+hit_sound = ExtResource("audio_hit_sound")
+death_sound = ExtResource("audio_death_sound")
+equipped_weapon = NodePath("wood_hammer")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="0" unique_id=1169414467]
+position = Vector2(0, -16)
+sprite_frames = ExtResource("5_3xy24")
+animation = &"Idle"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=456907552]
+root_node = NodePath("../AnimatedSprite2D")
+libraries/ = ExtResource("body_animations")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=1980044202]
+active = false
+root_node = NodePath("../AnimatedSprite2D")
+tree_root = SubResource("AnimationNodeStateMachine_cretm")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Locomotion/blend_position = Vector2(0, 0)
+
+[node name="Camera2D" type="Camera2D" parent="." index="4" unique_id=210742484]
+zoom = Vector2(3.5, 3.5)
+
+[node name="Hitbox" parent="." index="5" unique_id=819941118]
+collision_layer = 32
+
+[node name="CollisionShape2D" parent="Hitbox" index="0" unique_id=1755654025]
+position = Vector2(-1, -4.999999)
+scale = Vector2(0.7, 0.7)
+shape = SubResource("CircleShape2D_ie6l6")
+
+[node name="HUD" parent="." index="6" unique_id=1565510694 instance=ExtResource("8_hud")]
+
+[node name="wood_hammer" parent="." index="7" unique_id=847746677 instance=ExtResource("9_mxhgp")]
+
+[node name="PointLight2D" type="PointLight2D" parent="." index="8" unique_id=700291161]
+light_mask = 3
+shadow_enabled = true
+shadow_item_cull_mask = 3
+texture = ExtResource("10_awppf")

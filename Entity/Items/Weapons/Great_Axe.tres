@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+[ext_resource type="Script" path="res://Entity/Items/WeaponItemData.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Entity/Player/Weapon/Great_Axe.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://asset/PixelCrawler/Weapons/Bone/Great_Axe.png" id="3"]
+[resource]
+script = ExtResource("1")
+display_name = "뼈 대도끼"
+icon = ExtResource("3")
+weapon_scene = ExtResource("2")
+rarity = 2

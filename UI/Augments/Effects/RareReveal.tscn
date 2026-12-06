@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://UI/Augments/Effects/RevealBurst.tscn" id="1"]
+
+[node name="RareReveal" instance=ExtResource("1")]
+amount = 30
+lifetime = 0.76
+initial_velocity_max = 120.0
+color = Color(0.51, 0.73, 1, 1)

@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot interrupted scene saves and Windows GDExtension reload copies.
+*.tscn[0-9]*.tmp
+/addons/limboai/bin/~liblimboai.windows.editor.*.dll*

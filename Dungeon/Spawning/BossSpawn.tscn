@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Dungeon/Spawning/MonsterSpawnMarker.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://Entity/Enemy/Boss/SkeletonBoss.tscn" id="2_enemy"]
+[ext_resource type="Texture2D" path="res://asset/Boss-Sheet.png" id="3_texture"]
+
+[ext_resource type="Texture2D" path="res://asset/Boss_Hand.png" id="preview_hand"]
+[ext_resource type="Texture2D" path="res://asset/Boss_Wand.png" id="preview_wand"]
+
+[sub_resource type="AtlasTexture" id="Preview"]
+atlas = ExtResource("3_texture")
+region = Rect2(0, 0, 64, 64)
+
+[node name="BossSpawn" type="Node2D"]
+script = ExtResource("1_script")
+enemy_scene = ExtResource("2_enemy")
+is_boss = true
+
+[node name="Preview" type="Sprite2D" parent="."]
+position = Vector2(0, -52)
+scale = Vector2(1.75, 1.75)
+texture_filter = 1
+texture = SubResource("Preview")
+
+[node name="LeftHand" type="Sprite2D" parent="Preview"]
+position = Vector2(-34.2857, 25.1429)
+scale = Vector2(0.857143, 0.857143)
+texture_filter = 1
+texture = ExtResource("preview_hand")
+
+[node name="RightHand" type="Sprite2D" parent="Preview"]
+position = Vector2(34.2857, 6.571429)
+scale = Vector2(0.857143, 0.857143)
+texture_filter = 1
+texture = ExtResource("preview_wand")

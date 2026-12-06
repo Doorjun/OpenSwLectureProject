@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://dldbg0micajd"]
+
+[ext_resource type="PackedScene" uid="uid://jbkrke5ak0h3" path="res://Entity/Player/Weapon/Weapon.tscn" id="1_wmljo"]
+[ext_resource type="Texture2D" uid="uid://v8i72hqm8t8a" path="res://asset/PixelCrawler/Weapons/Wood/WoodGreatSword.png" id="2_guluv"]
+[ext_resource type="PackedScene" uid="uid://davegrc7lph8c" path="res://Entity/Player/Weapon/AttackEffect/big_slash_effect.tscn" id="3_bw7ep"]
+[ext_resource type="PackedScene" path="res://Entity/Player/Weapon/AttackEffect/greatsword_spin.tscn" id="4_spin"]
+[ext_resource type="AudioStream" uid="uid://dn3efxm7s0fc0" path="res://Audio/Sources/kenney_rpg-audio/Audio/knifeSlice.ogg" id="audio_attack_sound1"]
+
+[sub_resource type="Animation" id="Animation_bw7ep"]
+resource_name = "Slash"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0645386, 0.18619771, 0.22638145, 0.2597148, 0.3, 0.5587083, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.94116235, -1.1402138, -1.1402138, 0.18100345, 2.3149118, 3.1536496, 3.1536496, -0.94116235]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0645386, 0.18619771, 0.22638145, 0.2597148, 0.3, 0.5587083, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(2.107439, -3.9444509), Vector2(2.107439, -3.9444509), Vector2(2.107439, -3.9444509), Vector2(3.0259461, -0.9185066), Vector2(-1.2430186, 8.969666), Vector2(-1.2430186, 8.969666), Vector2(2.0803964, -2.9448168)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.23333333, 0.56666666, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"key_start_attack"
+}, {
+"args": [],
+"method": &"key_play_attack_effect1"
+}, {
+"args": [2, 200.0],
+"method": &"key_play_rebound"
+}, {
+"args": [],
+"method": &"key_end_attack"
+}, {
+"args": [],
+"method": &"key_end_combo"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackPivot/Hand1Pivot/attack_offset/big_slash_effect:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7lcie"]
+resource_name = "Slash"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.058333345, 0.20000002, 0.3, 0.6570751, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [3.1536496, 3.3755345, 3.3755345, -0.94116235, -0.94116235, -0.94116235]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.058333345, 0.20000002, 0.3, 0.6570751, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-1.2430186, 8.969666), Vector2(-2.323781, 11.941525), Vector2(-2.323781, 11.941525), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.03333333, 0.2, 0.6666667, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"key_start_attack"
+}, {
+"args": [],
+"method": &"key_play_attack_effect1"
+}, {
+"args": [2, 200.0],
+"method": &"key_play_rebound"
+}, {
+"args": [],
+"method": &"key_end_attack"
+}, {
+"args": [],
+"method": &"key_end_combo"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackPivot/Hand1Pivot/attack_offset/big_slash_effect:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_spin"]
+resource_name = "SpinSlash"
+length = 0.54
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.1, 0.14, 0.18, 0.22, 0.35, 0.54),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.94116235, -0.94116235, 0.629634, 2.2004303, 3.7712266, 5.342023, 5.342023, 5.342023]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.1, 0.14, 0.18, 0.22, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(8, -9), Vector2(8, 6), Vector2(-8, 9), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.07, 0.1, 0.42, 0.54),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"key_start_attack"
+}, {
+"args": [150],
+"method": &"key_play_attack_effect3"
+}, {
+"args": [],
+"method": &"key_play_attack_sound1"
+}, {
+"args": [0, 300.0],
+"method": &"key_play_rebound"
+}, {
+"args": [],
+"method": &"key_end_attack"
+}, {
+"args": [],
+"method": &"key_end_combo"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bw7ep"]
+_data = {
+&"attack_0": SubResource("Animation_bw7ep"),
+&"attack_1": SubResource("Animation_7lcie"),
+&"attack_2": SubResource("Animation_spin")
+}
+
+[node name="sword" unique_id=647324781 node_paths=PackedStringArray("attack_effect1", "attack_effect3") instance=ExtResource("1_wmljo")]
+attack_effect1 = NodePath("AttackPivot/Hand1Pivot/attack_offset/big_slash_effect")
+attack_effect3 = NodePath("SpinSlash")
+max_combo = 2
+attack_sound1 = ExtResource("audio_attack_sound1")
+
+[node name="Sprite2D" type="Sprite2D" parent="AttackPivot/Hand1Pivot/Hand 1" parent_id_path=PackedInt32Array(2019737755) index="0" unique_id=612331561]
+position = Vector2(0.49315262, -14.413765)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_guluv")
+
+[node name="attack_offset" type="Node2D" parent="AttackPivot/Hand1Pivot" parent_id_path=PackedInt32Array(1580727068) index="1" unique_id=1421915549]
+
+[node name="big_slash_effect" parent="AttackPivot/Hand1Pivot/attack_offset" index="0" unique_id=88544268 instance=ExtResource("3_bw7ep")]
+position = Vector2(27.881588, 4.755732)
+rotation = -1.5443139
+
+[node name="Hand 2" parent="AttackPivot/Hand2Pivot" parent_id_path=PackedInt32Array(1957967920) index="0" unique_id=361889723]
+visible = false
+
+[node name="AttackAnimationPlayer" parent="." index="1" unique_id=315663887]
+libraries/attacks = SubResource("AnimationLibrary_bw7ep")
+
+[node name="SpinSlash" parent="." index="4" unique_id=1859046725 instance=ExtResource("4_spin")]
+position = Vector2(0, -12)

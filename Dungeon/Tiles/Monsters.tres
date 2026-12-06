@@ -1,0 +1,22 @@
+[gd_resource type="TileSet" format=3 uid="uid://0y5qi2wnsuwp"]
+
+[ext_resource type="PackedScene" path="res://Dungeon/Spawning/LegacyEnemySpawn.tscn" id="0"]
+[ext_resource type="PackedScene" path="res://Dungeon/Spawning/SoldierSpawn.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Dungeon/Spawning/OrcSpawn.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Dungeon/Spawning/DemonSpawn.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Dungeon/Spawning/BloodMonsterSpawn.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Dungeon/Spawning/BossSpawn.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Dungeon/Spawning/DemonBossSpawn.tscn" id="6"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="Monsters"]
+resource_name = "Monsters"
+scenes/0/scene = ExtResource("0")
+scenes/1/scene = ExtResource("1")
+scenes/2/scene = ExtResource("2")
+scenes/3/scene = ExtResource("3")
+scenes/4/scene = ExtResource("4")
+scenes/5/scene = ExtResource("5")
+scenes/6/scene = ExtResource("6")
+
+[resource]
+sources/0 = SubResource("Monsters")

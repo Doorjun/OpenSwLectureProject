@@ -1,0 +1,287 @@
+[gd_scene format=3 uid="uid://btal7hiko3yq5"]
+
+[ext_resource type="PackedScene" uid="uid://c06hmyeg0hert" path="res://Entity/Entity.tscn" id="1_entity"]
+[ext_resource type="Texture2D" uid="uid://cg3vf35wd0rnp" path="res://asset/PixelCrawler/Entities/Mobs/Orc Crew/Orc/Idle/Idle-Sheet.png" id="2_47g6u"]
+[ext_resource type="Script" uid="uid://b675ixqnnejs3" path="res://Entity/Enemy/Enemy.gd" id="2_xsueq"]
+[ext_resource type="Texture2D" uid="uid://bo1roy6xfiasr" path="res://asset/PixelCrawler/Entities/Mobs/Orc Crew/Orc/Run/Run-Sheet.png" id="3_838s8"]
+[ext_resource type="Script" uid="uid://byryt0872h7ca" path="res://Entity/Enemy/AI/Tasks/CheckHaveTarget.gd" id="3_a6w0o"]
+[ext_resource type="Texture2D" uid="uid://ctseuax7sbg3e" path="res://asset/PixelCrawler/Entities/Mobs/Orc Crew/Orc/Death/Death-Sheet.png" id="3_is2n4"]
+[ext_resource type="Script" uid="uid://dcwtx6ax1e6ya" path="res://Entity/Enemy/AI/Tasks/MoveToTarget.gd" id="4_jrjiv"]
+[ext_resource type="Script" uid="uid://ihlg8y2convo" path="res://Entity/Enemy/AI/Tasks/AttackTarget.gd" id="5_attack"]
+[ext_resource type="Script" uid="uid://dtv1brkkrxhkn" path="res://Entity/Enemy/AI/Tasks/OrbitTarget.gd" id="5_fvarl"]
+[ext_resource type="PackedScene" uid="uid://dbckmvpb7tau5" path="res://Entity/Enemy/UI/enemy_hpbar.tscn" id="6_83fnn"]
+[ext_resource type="PackedScene" uid="uid://dsnjb8t6ptgrr" path="res://Entity/Player/Weapon/WoodBow.tscn" id="7_wqoxu"]
+
+[ext_resource type="PackedScene" path="res://Entity/Enemy/Projectiles/EnemyArrow.tscn" id="projectile_Arrow"]
+[ext_resource type="PackedScene" path="res://Entity/Enemy/Projectiles/EnemyCircle.tscn" id="projectile_Circle"]
+[ext_resource type="PackedScene" path="res://Entity/Enemy/Projectiles/EnemyDiamond.tscn" id="projectile_Diamond"]
+[ext_resource type="PackedScene" path="res://Entity/Enemy/Projectiles/EnemyLaser.tscn" id="projectile_Laser"]
+
+[ext_resource type="AnimationLibrary" path="res://Entity/Enemy/EnemyAnimations.tres" id="body_animations"]
+[ext_resource type="AnimationNodeStateMachine" path="res://Entity/Enemy/EnemyAnimationTree.tres" id="body_tree"]
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_wqoxu"]
+
+[sub_resource type="BTWait" id="BTWait_fvarl"]
+duration = 0.3
+
+[sub_resource type="BTCondition" id="BTCondition_fvarl"]
+script = ExtResource("3_a6w0o")
+
+[sub_resource type="BTAction" id="BTAction_8jvcg"]
+script = ExtResource("4_jrjiv")
+approach_distance = 150.0
+
+[sub_resource type="BTAction" id="BTAction_fvarl"]
+script = ExtResource("5_fvarl")
+orbit_duration = 0.7
+
+[sub_resource type="BTProbability" id="BTProbability_8jvcg"]
+children = [SubResource("BTAction_fvarl")]
+
+[sub_resource type="BTAction" id="BTAction_attack"]
+script = ExtResource("5_attack")
+
+[sub_resource type="BTSequence" id="BTSequence_fvarl"]
+children = [SubResource("BTAction_attack")]
+
+[sub_resource type="BTSelector" id="BTSelector_8jvcg"]
+children = [SubResource("BTProbability_8jvcg"), SubResource("BTSequence_fvarl")]
+
+[sub_resource type="BTSequence" id="BTSequence_ug3an"]
+children = [SubResource("BTWait_fvarl"), SubResource("BTCondition_fvarl"), SubResource("BTAction_8jvcg"), SubResource("BTSelector_8jvcg")]
+
+[sub_resource type="BehaviorTree" id="BehaviorTree_3xd07"]
+blackboard_plan = SubResource("BlackboardPlan_wqoxu")
+root_task = SubResource("BTSequence_ug3an")
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_5bf30"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83fnn"]
+atlas = ExtResource("3_is2n4")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqoxu"]
+atlas = ExtResource("3_is2n4")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bf30"]
+atlas = ExtResource("3_is2n4")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6w0o"]
+atlas = ExtResource("3_is2n4")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jrjiv"]
+atlas = ExtResource("3_is2n4")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvarl"]
+atlas = ExtResource("3_is2n4")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jvcg"]
+atlas = ExtResource("3_is2n4")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ug3an"]
+atlas = ExtResource("3_is2n4")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5or"]
+atlas = ExtResource("3_is2n4")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvb0x"]
+atlas = ExtResource("3_is2n4")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulei7"]
+atlas = ExtResource("3_is2n4")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsomg"]
+atlas = ExtResource("3_is2n4")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47g6u"]
+atlas = ExtResource("2_47g6u")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_838s8"]
+atlas = ExtResource("2_47g6u")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cd5ox"]
+atlas = ExtResource("2_47g6u")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rfpb"]
+atlas = ExtResource("2_47g6u")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wivtr"]
+atlas = ExtResource("3_838s8")
+region = Rect2(16, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hmrg1"]
+atlas = ExtResource("3_838s8")
+region = Rect2(80, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqyv1"]
+atlas = ExtResource("3_838s8")
+region = Rect2(144, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urx6f"]
+atlas = ExtResource("3_838s8")
+region = Rect2(208, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4s8s2"]
+atlas = ExtResource("3_838s8")
+region = Rect2(272, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikr3n"]
+atlas = ExtResource("3_838s8")
+region = Rect2(336, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tue6x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83fnn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqoxu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5bf30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6w0o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrjiv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvarl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jvcg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ug3an")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r5or")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvb0x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulei7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gsomg")
+}],
+"loop": 1,
+"name": &"Death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47g6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_838s8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cd5ox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rfpb")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wivtr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hmrg1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqyv1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urx6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4s8s2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikr3n")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3xd07"]
+resource_local_to_scene = true
+
+[node name="Enemy" unique_id=350737413 node_paths=PackedStringArray("equipped_weapon") instance=ExtResource("1_entity")]
+script = ExtResource("2_xsueq")
+detection_range = 400.0
+attack_range = 300.0
+equipped_weapon = NodePath("wood_bow")
+weapon_hitbox_mask = 32
+projectile_scenes = Array[PackedScene]([ExtResource("projectile_Arrow"), ExtResource("projectile_Circle"), ExtResource("projectile_Diamond"), ExtResource("projectile_Laser")])
+face_movement = true
+
+[node name="BTPlayer" type="BTPlayer" parent="." index="0" unique_id=758221628]
+behavior_tree = SubResource("BehaviorTree_3xd07")
+blackboard_plan = SubResource("BlackboardPlan_5bf30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="1" unique_id=1169414467]
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_tue6x")
+animation = &"Idle"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2"]
+root_node = NodePath("..")
+libraries/ = ExtResource("body_animations")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="3"]
+active = false
+root_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+tree_root = ExtResource("body_tree")
+
+[node name="Hitbox" parent="." index="5" unique_id=819941118]
+collision_layer = 16
+
+[node name="EnemyHpbar" parent="." index="6" unique_id=778699842 node_paths=PackedStringArray("target") instance=ExtResource("6_83fnn")]
+position = Vector2(0, 5)
+target = NodePath("..")
+
+[node name="wood_bow" parent="." index="7" unique_id=647324781 instance=ExtResource("7_wqoxu")]
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." index="8" unique_id=1685679190]
+radius = 48.0
+neighbor_distance = 128.0
+max_speed = 128.0
+debug_use_custom = true
+debug_path_custom_color = Color(1, 0, 0, 1)
+
+[node name="DetectionArea" type="Area2D" parent="." index="9" unique_id=1975006559]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" index="0" unique_id=1688448010]
+shape = SubResource("CircleShape2D_3xd07")
+
+[connection signal="area_entered" from="DetectionArea" to="." method="_on_detection_area_area_entered"]
+[connection signal="area_exited" from="DetectionArea" to="." method="_on_detection_area_area_exited"]

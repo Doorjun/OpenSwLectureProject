@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://dcxmjf4ssnmor"]
+
+[ext_resource type="AnimationLibrary" uid="uid://xju85qx658yf" path="res://Entity/Enemy/Boss/BossAnimations.tres" id="animations"]
+[ext_resource type="PackedScene" uid="uid://btal7hiko3yq5" path="res://Entity/Enemy/Enemy.tscn" id="base"]
+[ext_resource type="BehaviorTree" uid="uid://du8vftp6h05kk" path="res://Entity/Enemy/Boss/AI/BossAI.tres" id="boss_ai"]
+[ext_resource type="Texture2D" uid="uid://c7yjwvdwisnjl" path="res://asset/Boss_Hand.png" id="hand"]
+[ext_resource type="Texture2D" uid="uid://luydao2heakc" path="res://asset/Boss-Sheet.png" id="head"]
+[ext_resource type="AnimationLibrary" uid="uid://cmcxo8a5iucr" path="res://Entity/Enemy/Boss/LeftHandAnimations.tres" id="left_animations"]
+[ext_resource type="Script" uid="uid://d14pwdkprr4hs" path="res://Entity/Enemy/Boss/BossEnemy.gd" id="script"]
+[ext_resource type="AnimationNodeStateMachine" uid="uid://dmonblh25yr8q" path="res://Entity/Enemy/Boss/BossAnimationTree.tres" id="tree"]
+[ext_resource type="Texture2D" uid="uid://clbqjn1kdforh" path="res://asset/Boss_Wand.png" id="wand"]
+
+[sub_resource type="AtlasTexture" id="Frame0"]
+atlas = ExtResource("head")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Frame1"]
+atlas = ExtResource("head")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Frame2"]
+atlas = ExtResource("head")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Frame3"]
+atlas = ExtResource("head")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Frame4"]
+atlas = ExtResource("head")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame4")
+}],
+"loop": 0,
+"name": &"Body",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="BodyShape"]
+radius = 24.0
+
+[sub_resource type="CapsuleShape2D" id="HeadShape"]
+radius = 24.0
+height = 84.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_22hj1"]
+resource_local_to_scene = true
+
+[sub_resource type="RectangleShape2D" id="HandShape"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="WandShape"]
+size = Vector2(37.5, 107.5)
+
+[node name="SkeletonBoss" unique_id=1702332713 instance=ExtResource("base")]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("script")
+boss_display_name = "카타콤"
+automatic_patterns = true
+left_hand_cooldown = 2.0
+right_hand_cooldown = 2.0
+barrage_speed_multiplier = 0.65
+left_tracking_speed = 120.0
+shock_tracking_speed = 80.0
+experience_reward = 500
+gold_reward = 50
+detection_range = 850.0
+waiting_distance = 96.0
+waiting_move_multiplier = 0.55
+melee_lunge_distance = 12.0
+melee_lunge_duration = 0.12
+move_speed = 0.0
+max_health = 1500
+health = 1500
+strength = 22
+defense = 8
+magic_power = 16
+magic_defense = 5
+hit_knockback_power = 0.0
+face_movement = false
+
+[node name="BTPlayer" parent="." index="0" unique_id=758221628]
+behavior_tree = ExtResource("boss_ai")
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=1169414467]
+texture_filter = 1
+position = Vector2(0, -52)
+scale = Vector2(1.75, 1.75)
+sprite_frames = SubResource("Frames")
+animation = &"Body"
+
+[node name="Mouth" type="Marker2D" parent="AnimatedSprite2D" index="0" unique_id=2003932904]
+position = Vector2(0, 8)
+
+[node name="AnimationPlayer" parent="." index="2"]
+libraries/ = ExtResource("animations")
+
+[node name="AnimationTree" parent="." index="3"]
+tree_root = ExtResource("tree")
+parameters/Attack01/attack_speed/scale = 1.0
+parameters/Attack02/attack_speed/scale = 1.0
+parameters/Attack03/attack_speed/scale = 1.0
+parameters/Attack04/attack_speed/scale = 1.0
+parameters/Attack05/attack_speed/scale = 1.0
+parameters/Attack06/attack_speed/scale = 1.0
+
+[node name="CollisionShape2D" parent="." index="4" unique_id=1186498414]
+position = Vector2(0, -4)
+shape = SubResource("BodyShape")
+disabled = true
+
+[node name="Shadow" parent="CollisionShape2D" index="0"]
+scale = Vector2(3, 1.5)
+
+[node name="CollisionShape2D" parent="Hitbox" parent_id_path=PackedInt32Array(819941118) index="0" unique_id=1755654025]
+position = Vector2(0, -54)
+rotation = 0.0
+shape = SubResource("HeadShape")
+
+[node name="EnemyHpbar" parent="." index="6" unique_id=778699842]
+visible = false
+
+[node name="wood_bow" parent="." index="7" unique_id=647324781]
+visible = false
+
+[node name="CollisionShape2D" parent="DetectionArea" parent_id_path=PackedInt32Array(1975006559) index="0" unique_id=1688448010]
+shape = SubResource("CircleShape2D_22hj1")
+
+[node name="LeftHand" type="Node2D" parent="." index="10" unique_id=700076336]
+position = Vector2(-60, -8)
+
+[node name="Sprite2D" type="Sprite2D" parent="LeftHand" index="0" unique_id=1507315166]
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("hand")
+
+[node name="Hitbox" type="Area2D" parent="LeftHand" index="1" unique_id=198599924]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftHand/Hitbox" index="0" unique_id=145526014]
+shape = SubResource("HandShape")
+
+[node name="RightHand" type="Node2D" parent="." index="11" unique_id=1293731042]
+position = Vector2(60, -8)
+
+[node name="Sprite2D" type="Sprite2D" parent="RightHand" index="0" unique_id=249637988]
+texture_filter = 1
+position = Vector2(0, -32.5)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("wand")
+
+[node name="Hitbox" type="Area2D" parent="RightHand" index="1" unique_id=794235906]
+position = Vector2(0, -32.5)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightHand/Hitbox" index="0" unique_id=632838584]
+shape = SubResource("WandShape")
+
+[node name="Muzzle" type="Marker2D" parent="RightHand" index="2" unique_id=1931821939]
+position = Vector2(2.5, -47.5)
+
+[node name="BossHealth" type="CanvasLayer" parent="." index="12" unique_id=1873791217]
+layer = 5
+
+[node name="HealthBar" type="ProgressBar" parent="BossHealth" index="0" unique_id=1467456714]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 36.0
+offset_right = 220.0
+offset_bottom = 52.0
+mouse_filter = 2
+show_percentage = false
+
+[node name="Name" type="Label" parent="BossHealth" index="1" unique_id=1680584938]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 12.0
+offset_right = 240.0
+offset_bottom = 34.0
+text = "해골 보스"
+horizontal_alignment = 1
+
+[node name="LeftAnimationPlayer" type="AnimationPlayer" parent="." index="13" unique_id=720808427]
+libraries/ = ExtResource("left_animations")

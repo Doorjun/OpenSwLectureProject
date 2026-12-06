@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://28ukmb0ekfjc"]
+
+[ext_resource type="AudioStream" path="res://Audio/Sources/Original/punch_swing.wav" id="audio_attack_sound1"]
+[ext_resource type="PackedScene" uid="uid://jbkrke5ak0h3" path="res://Entity/Player/Weapon/Weapon.tscn" id="1_tcaqm"]
+[ext_resource type="PackedScene" uid="uid://c6btjul4dmy6f" path="res://Entity/Player/Weapon/AttackEffect/punch_effect.tscn" id="3_u0530"]
+
+[sub_resource type="Animation" id="Animation_tcaqm"]
+resource_name = "attack"
+length = 0.5
+step = 0.03
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0031482242, 0.055798903, 0.121212125, 0.24545455, 0.3030303, 0.36363637),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-3, 0), Vector2(18, 0), Vector2(0, 0), Vector2(-3, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AttackPivot/Hand2Pivot/Hand 2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0031482242, 0.090119295, 0.15151516, 0.24242425, 0.36363637, 0.43012753, 0.4848485),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(-3, 0), Vector2(18, 0), Vector2(0, 0), Vector2(-1, 0), Vector2(0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.030303031, 0.060606062, 0.15, 0.18181819, 0.3939394, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"key_start_attack"
+}, {
+"args": [0, 100.0],
+"method": &"key_play_rebound"
+}, {
+"args": [100],
+"method": &"key_play_attack_effect1"
+}, {
+"args": [],
+"method": &"key_play_attack_effect2"
+}, {
+"args": [0, 100.0],
+"method": &"key_play_rebound"
+}, {
+"args": [],
+"method": &"key_end_attack"
+}, {
+"args": [],
+"method": &"key_end_combo"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_unused_attack"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yofkk"]
+_data = {
+&"attack_0": SubResource("Animation_tcaqm"),
+&"attack_1": SubResource("Animation_unused_attack"),
+&"attack_2": SubResource("Animation_unused_attack")
+}
+
+[node name="hand" unique_id=647324781 node_paths=PackedStringArray("attack_effect1", "attack_effect2") instance=ExtResource("1_tcaqm")]
+attack_effect1 = NodePath("AttackPivot/Hand1Pivot/attack_offset/PunchEffect")
+attack_effect2 = NodePath("AttackPivot/Hand2Pivot/attack_offset/PunchEffect")
+attack_sound1 = ExtResource("audio_attack_sound1")
+attack_sound2 = ExtResource("audio_attack_sound1")
+
+[node name="attack_offset" type="Node2D" parent="AttackPivot/Hand1Pivot" parent_id_path=PackedInt32Array(1580727068) index="1" unique_id=1189481673]
+position = Vector2(-11.995608, -0.32451153)
+rotation = 0.027046086
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PunchEffect" parent="AttackPivot/Hand1Pivot/attack_offset" index="0" unique_id=88544268 instance=ExtResource("3_u0530")]
+position = Vector2(43.011307, 0.16320336)
+rotation = 0.027046056
+scale = Vector2(0.9999997, 0.9999997)
+
+[node name="Hand 2" parent="AttackPivot/Hand2Pivot" parent_id_path=PackedInt32Array(1957967920) index="0" unique_id=361889723]
+rotation = 0.59100974
+
+[node name="attack_offset" type="Node2D" parent="AttackPivot/Hand2Pivot" parent_id_path=PackedInt32Array(1957967920) index="1" unique_id=569226415]
+position = Vector2(11.023019, -0.7021637)
+rotation = 0.027046056
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="PunchEffect" parent="AttackPivot/Hand2Pivot/attack_offset" index="0" unique_id=2108037123 instance=ExtResource("3_u0530")]
+position = Vector2(28.016813, -0.24243546)
+rotation = 0.0013513447
+scale = Vector2(0.9999994, 0.9999994)
+
+[node name="AttackAnimationPlayer" parent="." index="1" unique_id=315663887]
+libraries/attacks = SubResource("AnimationLibrary_yofkk")

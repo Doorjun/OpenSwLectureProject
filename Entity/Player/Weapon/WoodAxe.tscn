@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entity/Player/Weapon/Weapon.tscn" id="1_weapon"]
+[ext_resource type="Texture2D" path="res://asset/PixelCrawler/Weapons/Wood/WoodAxe.png" id="2_axe"]
+[ext_resource type="PackedScene" path="res://Entity/Player/Weapon/AttackEffect/wood_axe_spin.tscn" id="3_normal"]
+[ext_resource type="PackedScene" path="res://Entity/Player/Weapon/AttackEffect/wood_axe_fast_spin.tscn" id="4_fast"]
+[ext_resource type="PackedScene" path="res://Entity/Player/Weapon/AttackEffect/wood_axe_heavy_spin.tscn" id="5_heavy"]
+[ext_resource type="AudioStream" path="res://Audio/Sources/Original/hammer_swing.wav" id="6_sound"]
+
+[sub_resource type="Animation" id="Animation_0"]
+resource_name = "attack_0"
+length = 0.77
+tracks/0/type = "value"
+tracks/0/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:rotation")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.18, 0.24, 0.3, 0.36, 0.6, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.94116235, -0.94116235, 0.6296339767948965, 2.200430303589793, 3.7712266303846897, 5.342022957179586, 5.342022957179586, 5.342022957179586]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:position")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.18, 0.24, 0.3, 0.36, 0.6, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(8, -9), Vector2(8, 6), Vector2(-8, 9), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/path = NodePath(".")
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.121, 0.122, 0.6, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"values": [{"args": [], "method": &"key_start_attack"}, {"args": [110], "method": &"key_play_attack_effect1"}, {"args": [], "method": &"key_play_attack_sound1"}, {"args": [0, 130], "method": &"key_play_rebound"}, {"args": [], "method": &"key_end_attack"}, {"args": [], "method": &"key_end_combo"}]
+}
+
+[sub_resource type="Animation" id="Animation_1"]
+resource_name = "attack_1"
+length = 0.91
+tracks/0/type = "value"
+tracks/0/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:rotation")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.145, 0.19, 0.235, 0.28, 0.32, 0.365, 0.41, 0.455, 0.5, 0.74, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.94116235, -0.94116235, 0.6296339767948965, 2.200430303589793, 3.7712266303846897, 5.342022957179586, 5.342022957179586, 6.912819283974483, 8.48361561076938, 10.054411937564275, 11.625208264359173, 11.625208264359173, 11.625208264359173]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:position")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.145, 0.19, 0.235, 0.28, 0.32, 0.365, 0.41, 0.455, 0.5, 0.74, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(8, -9), Vector2(8, 6), Vector2(-8, 9), Vector2(0, 0), Vector2(0, 0), Vector2(8, -9), Vector2(8, 6), Vector2(-8, 9), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/path = NodePath(".")
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.101, 0.102, 0.32, 0.321, 0.322, 0.74, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{"args": [], "method": &"key_start_attack"}, {"args": [85], "method": &"key_play_attack_effect2"}, {"args": [], "method": &"key_play_attack_sound1"}, {"args": [0, 130], "method": &"key_play_rebound"}, {"args": [85], "method": &"key_play_attack_effect1"}, {"args": [], "method": &"key_play_attack_sound1"}, {"args": [0, 130], "method": &"key_play_rebound"}, {"args": [], "method": &"key_end_attack"}, {"args": [], "method": &"key_end_combo"}]
+}
+
+[sub_resource type="Animation" id="Animation_2"]
+resource_name = "attack_2"
+length = 1.29
+tracks/0/type = "value"
+tracks/0/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:rotation")
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.145, 0.19, 0.235, 0.28, 0.32, 0.365, 0.41, 0.455, 0.5, 0.6, 0.67, 0.74, 0.81, 0.88, 1.12, 1.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.94116235, -0.94116235, 0.6296339767948965, 2.200430303589793, 3.7712266303846897, 5.342022957179586, 5.342022957179586, 6.912819283974483, 8.48361561076938, 10.054411937564275, 11.625208264359173, 11.625208264359172, 13.196004591154068, 14.766800917948965, 16.33759724474386, 17.90839357153876, 17.90839357153876, 17.90839357153876]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("AttackPivot/Hand1Pivot/Hand 1:position")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.145, 0.19, 0.235, 0.28, 0.32, 0.365, 0.41, 0.455, 0.5, 0.6, 0.67, 0.74, 0.81, 0.88, 1.12, 1.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(8, -9), Vector2(8, 6), Vector2(-8, 9), Vector2(0, 0), Vector2(0, 0), Vector2(8, -9), Vector2(8, 6), Vector2(-8, 9), Vector2(0, 0), Vector2(0, 0), Vector2(20, -20), Vector2(20, 16), Vector2(-20, 20), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/path = NodePath(".")
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.101, 0.102, 0.32, 0.321, 0.322, 0.6, 0.601, 0.602, 1.12, 1.29),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"values": [{"args": [], "method": &"key_start_attack"}, {"args": [85], "method": &"key_play_attack_effect2"}, {"args": [], "method": &"key_play_attack_sound1"}, {"args": [0, 130], "method": &"key_play_rebound"}, {"args": [85], "method": &"key_play_attack_effect1"}, {"args": [], "method": &"key_play_attack_sound1"}, {"args": [0, 130], "method": &"key_play_rebound"}, {"args": [180], "method": &"key_play_attack_effect3"}, {"args": [], "method": &"key_play_attack_sound1"}, {"args": [0, 300], "method": &"key_play_rebound"}, {"args": [], "method": &"key_end_attack"}, {"args": [], "method": &"key_end_combo"}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_attacks"]
+_data = {
+&"attack_0": SubResource("Animation_0"),
+&"attack_1": SubResource("Animation_1"),
+&"attack_2": SubResource("Animation_2")
+}
+
+[node name="wood_axe" node_paths=PackedStringArray("attack_effect1", "attack_effect2", "attack_effect3") instance=ExtResource("1_weapon")]
+attack_effect1 = NodePath("NormalSpin")
+attack_effect2 = NodePath("FastSpin")
+attack_effect3 = NodePath("HeavySpin")
+max_combo = 2
+attack_sound1 = ExtResource("6_sound")
+
+[node name="AxeSprite" type="Sprite2D" parent="AttackPivot/Hand1Pivot/Hand 1" index="0"]
+position = Vector2(0, -14)
+texture = ExtResource("2_axe")
+
+[node name="Hand 2" parent="AttackPivot/Hand2Pivot" index="0"]
+visible = false
+
+[node name="NormalSpin" parent="." index="4" instance=ExtResource("3_normal")]
+position = Vector2(0, -12)
+
+[node name="FastSpin" parent="." index="5" instance=ExtResource("4_fast")]
+position = Vector2(0, -12)
+
+[node name="HeavySpin" parent="." index="6" instance=ExtResource("5_heavy")]
+position = Vector2(0, -12)
+scale = Vector2(1.4, 1.4)
+
+[node name="AttackAnimationPlayer" parent="." index="1"]
+libraries/attacks = SubResource("AnimationLibrary_attacks")

@@ -1,0 +1,183 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://UI/Developer/DeveloperTools.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.035, 0.045, 0.07, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.26, 0.38, 0.52, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[node name="DeveloperTools" type="CanvasLayer"]
+process_mode = 3
+layer = 45
+script = ExtResource("1_script")
+
+[node name="Window" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -250.0
+offset_right = 320.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Margin" type="MarginContainer" parent="Window"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="Window/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Window/Margin/Content"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Window/Margin/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+text = "개발자 기능"
+
+[node name="Close" type="Button" parent="Window/Margin/Content/Header"]
+layout_mode = 2
+text = "닫기"
+
+[node name="Tabs" type="TabContainer" parent="Window/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+
+[node name="Augments" type="VBoxContainer" parent="Window/Margin/Content/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Offer" type="Button" parent="Window/Margin/Content/Tabs/Augments"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "무작위 증강 3개 중 선택"
+
+[node name="Choice" type="OptionButton" parent="Window/Margin/Content/Tabs/Augments"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+
+[node name="Description" type="Label" parent="Window/Margin/Content/Tabs/Augments"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 72)
+autowrap_mode = 3
+
+[node name="Apply" type="Button" parent="Window/Margin/Content/Tabs/Augments"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "선택한 증강 적용"
+
+[node name="Items" type="VBoxContainer" parent="Window/Margin/Content/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Chest" type="Button" parent="Window/Margin/Content/Tabs/Items"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "무기 상자 생성"
+
+[node name="GoldChest" type="Button" parent="Window/Margin/Content/Tabs/Items"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "황금 무기 상자 생성"
+
+[node name="Shopkeeper" type="Button" parent="Window/Margin/Content/Tabs/Items"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "상점 NPC 생성"
+
+[node name="Random" type="Button" parent="Window/Margin/Content/Tabs/Items"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "무작위 무기 생성"
+
+[node name="Choice" type="OptionButton" parent="Window/Margin/Content/Tabs/Items"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+
+[node name="Spawn" type="Button" parent="Window/Margin/Content/Tabs/Items"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "선택한 무기 생성"
+
+[node name="Player" type="VBoxContainer" parent="Window/Margin/Content/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="UnlimitedStamina" type="CheckButton" parent="Window/Margin/Content/Tabs/Player"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "스태미나 무제한"
+
+[node name="TenfoldAttack" type="CheckButton" parent="Window/Margin/Content/Tabs/Player"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "공격력 10배"
+
+[node name="Recover" type="Button" parent="Window/Margin/Content/Tabs/Player"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "체력 · 스태미나 전체 회복"
+
+[node name="LevelUp" type="Button" parent="Window/Margin/Content/Tabs/Player"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "레벨 1 올리기"
+
+[node name="Dungeon" type="VBoxContainer" parent="Window/Margin/Content/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Seed" type="Label" parent="Window/Margin/Content/Tabs/Dungeon"]
+layout_mode = 2
+text = "현재 시드"
+
+[node name="NewSeed" type="Button" parent="Window/Margin/Content/Tabs/Dungeon"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "새 시드로 던전 재생성"
+
+[node name="SameSeed" type="Button" parent="Window/Margin/Content/Tabs/Dungeon"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "같은 시드로 던전 재생성"
+
+[node name="BossCorridor" type="Button" parent="Window/Margin/Content/Tabs/Dungeon"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "보스 방 앞 복도로 이동"
+
+[node name="NextStage" type="Button" parent="Window/Margin/Content/Tabs/Dungeon"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "다음 스테이지로 이동"
+
+[node name="EnemyPaths" type="CheckButton" parent="Window/Margin/Content/Tabs/Dungeon"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 42)
+text = "적 이동 경로 표시"
+
+[node name="Status" type="Label" parent="Window/Margin/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 50)
+autowrap_mode = 3

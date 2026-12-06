@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3 uid="uid://bu01rheir1k4g"]
+
+[ext_resource type="Script" uid="uid://b7h61k4hdm6wu" path="res://Entity/Items/WeaponItemData.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://Entity/Player/Weapon/Bone_Bow.tscn" id="2_weapon"]
+[ext_resource type="Texture2D" uid="uid://qy0h3q05jkp6" path="res://asset/PixelCrawler/Weapons/Bone/Bone_Bow.png" id="3_sprite"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("3_sprite")
+region = Rect2(0, 0, 16, 32)
+
+[resource]
+script = ExtResource("1_data")
+display_name = "뼈 활"
+icon = SubResource("AtlasTexture_icon")
+weapon_scene = ExtResource("2_weapon")
+rarity = 1

@@ -1,0 +1,47 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://bexvj8m05qr8e"]
+
+[ext_resource type="Script" uid="uid://ihlg8y2convo" path="res://Entity/Enemy/AI/Tasks/AttackTarget.gd" id="attack"]
+[ext_resource type="Script" uid="uid://bnll75062k22b" path="res://Entity/Enemy/AI/Tasks/TargetDistance.gd" id="distance"]
+[ext_resource type="Script" uid="uid://dcwtx6ax1e6ya" path="res://Entity/Enemy/AI/Tasks/MoveToTarget.gd" id="move"]
+[ext_resource type="Script" uid="uid://byryt0872h7ca" path="res://Entity/Enemy/AI/Tasks/CheckHaveTarget.gd" id="target"]
+
+[sub_resource type="BlackboardPlan" id="Plan"]
+
+[sub_resource type="BTCondition" id="Target"]
+script = ExtResource("target")
+
+[sub_resource type="BTAction" id="Approach"]
+script = ExtResource("move")
+approach_distance = 120.0
+
+[sub_resource type="BTCondition" id="Close"]
+script = ExtResource("distance")
+maximum_distance = 42.0
+
+[sub_resource type="BTAction" id="Strike"]
+script = ExtResource("attack")
+animation_name = &"Attack02"
+start_distance = 42.0
+
+[sub_resource type="BTSequence" id="CloseAttack"]
+children = [SubResource("Close"), SubResource("Strike")]
+
+[sub_resource type="BTAction" id="Charge"]
+script = ExtResource("attack")
+animation_name = &"Attack01"
+start_distance = 140.0
+lunge_distance = 90.0
+lunge_duration = 0.3
+
+[sub_resource type="BTSelector" id="ChooseAttack"]
+children = [SubResource("CloseAttack"), SubResource("Charge")]
+
+[sub_resource type="BTWait" id="Recover"]
+duration = 0.35
+
+[sub_resource type="BTSequence" id="Root"]
+children = [SubResource("Target"), SubResource("Approach"), SubResource("ChooseAttack"), SubResource("Recover")]
+
+[resource]
+blackboard_plan = SubResource("Plan")
+root_task = SubResource("Root")

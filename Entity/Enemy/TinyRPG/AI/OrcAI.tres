@@ -1,0 +1,33 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://dt0deqvj1bx7q"]
+
+[ext_resource type="Script" uid="uid://ihlg8y2convo" path="res://Entity/Enemy/AI/Tasks/AttackTarget.gd" id="attack"]
+[ext_resource type="Script" uid="uid://3i0tnxirghe5" path="res://Entity/Enemy/AI/Tasks/FleeFromTarget.gd" id="flee"]
+[ext_resource type="Script" uid="uid://dcwtx6ax1e6ya" path="res://Entity/Enemy/AI/Tasks/MoveToTarget.gd" id="move"]
+[ext_resource type="Script" uid="uid://byryt0872h7ca" path="res://Entity/Enemy/AI/Tasks/CheckHaveTarget.gd" id="target"]
+
+[sub_resource type="BlackboardPlan" id="Plan"]
+
+[sub_resource type="BTCondition" id="Target"]
+script = ExtResource("target")
+
+[sub_resource type="BTAction" id="Approach"]
+script = ExtResource("move")
+approach_distance = 32.0
+
+[sub_resource type="BTAction" id="Strike"]
+script = ExtResource("attack")
+start_distance = 42.0
+
+[sub_resource type="BTAction" id="Retreat"]
+script = ExtResource("flee")
+flee_duration = 0.55
+
+[sub_resource type="BTWait" id="Recover"]
+duration = 0.25
+
+[sub_resource type="BTSequence" id="Root"]
+children = [SubResource("Target"), SubResource("Approach"), SubResource("Strike"), SubResource("Retreat"), SubResource("Recover")]
+
+[resource]
+blackboard_plan = SubResource("Plan")
+root_task = SubResource("Root")

@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Entity/Player/Weapon/Bullet/bullet.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://asset/Bullet_Arrow.png" id="2_texture"]
+
+[sub_resource type="CanvasItemMaterial" id="BodyMaterial"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="GlowMaterial"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="GlowGradient"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 0.45, 1, 1, 1, 0.16, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GlowTexture"]
+gradient = SubResource("GlowGradient")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="HitShape"]
+size = Vector2(10, 8)
+
+[node name="EnemyProjectile" type="Node2D" groups=["enemy_projectiles"]]
+script = ExtResource("1_script")
+
+[node name="Glow" type="Sprite2D" parent="."]
+z_index = -1
+material = SubResource("GlowMaterial")
+self_modulate = Color(1, 0.12, 0.08, 0.7)
+texture = SubResource("GlowTexture")
+
+[node name="Visual" type="Node2D" parent="."]
+rotation = -1.5707964
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual"]
+texture_filter = 1
+material = SubResource("BodyMaterial")
+texture = ExtResource("2_texture")
+
+[node name="RedLight" type="PointLight2D" parent="."]
+color = Color(1, 0.12, 0.08, 1)
+energy = 0.35
+texture = SubResource("GlowTexture")
+texture_scale = 1.5
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 32
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("HitShape")
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]

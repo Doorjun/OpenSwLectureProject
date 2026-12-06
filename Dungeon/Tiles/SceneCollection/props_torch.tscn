@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cmu7bs7w0yns0"]
+
+[ext_resource type="PackedScene" uid="uid://xlu8dfo7oya1" path="res://Dungeon/Tiles/SceneCollection/Torch.tscn" id="1_3jxcw"]
+
+[node name="Torch" unique_id=664861406 instance=ExtResource("1_3jxcw")]

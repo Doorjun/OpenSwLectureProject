@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://UI/Augments/Effects/RevealBurst.tscn" id="1"]
+
+[node name="LegendaryReveal" instance=ExtResource("1")]
+amount = 64
+lifetime = 1.05
+initial_velocity_min = 55.0
+initial_velocity_max = 170.0
+scale_amount_max = 1.15
+color = Color(1, 0.82, 0.5, 1)

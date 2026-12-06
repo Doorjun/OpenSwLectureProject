@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entity/Effects/BluntHit.tscn" id="1_base"]
+[ext_resource type="AudioStream" path="res://Audio/Sources/kenney_impact-sounds/Audio/impactWood_heavy_000.ogg" id="2_sound"]
+
+[node name="HeavyBluntHit" instance=ExtResource("1_base")]
+scale = Vector2(1.8, 1.8)
+self_modulate = Color(1, 0.86, 0.68, 1)
+speed_scale = 0.82
+hit_sound = ExtResource("2_sound")

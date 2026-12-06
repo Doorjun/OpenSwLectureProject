@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d3b2fxpoejvrq"]
+
+[ext_resource type="PackedScene" uid="uid://xlu8dfo7oya1" path="res://Dungeon/Tiles/SceneCollection/Torch.tscn" id="1_gmykm"]
+
+[node name="Torch" unique_id=664861406 instance=ExtResource("1_gmykm")]
+
+[node name="PointLight2D" parent="." index="1" unique_id=1494213374]
+shadow_item_cull_mask = 1

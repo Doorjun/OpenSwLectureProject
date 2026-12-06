@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dxrfftigox1g0"]
+
+[ext_resource type="Script" path="res://UI/Title/DungeonMainMenu.gd" id="3_gmh1t"]
+[ext_resource type="Resource" path="res://UI/Title/TitleTheme.tres" id="4_oilvs"]
+[ext_resource type="Script" uid="uid://kl4vqlv8pm03" path="res://addons/settings_menus/ui/options_menu_ui.gd" id="5_0r3ku"]
+[ext_resource type="AudioStream" uid="uid://d0tiwpqe5prli" path="res://Audio/Sources/Original/title_theme.wav" id="audio_music"]
+[ext_resource type="Script" path="res://UI/Title/TitleClassSelection.gd" id="class_selection"]
+
+[node name="Title" type="Node2D" unique_id=1692189942]
+script = ExtResource("class_selection")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=908220456]
+process_mode = 3
+stream = ExtResource("audio_music")
+autoplay = true
+bus = &"Music"
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=571179346]
+
+[node name="MainMenuUI" type="Control" parent="UILayer" unique_id=1485115686]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_gmh1t")
+theme_data = ExtResource("4_oilvs")
+
+[node name="OptionsMenuUI" type="Control" parent="UILayer" unique_id=1273718997]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_0r3ku")
+theme_data = ExtResource("4_oilvs")

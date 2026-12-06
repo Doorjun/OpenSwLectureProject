@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://dc078j45l1cu2"]
+
+[ext_resource type="PackedScene" uid="uid://btal7hiko3yq5" path="res://Entity/Enemy/Enemy.tscn" id="base"]
+[ext_resource type="Texture2D" uid="uid://ci2traieial11" path="res://asset/DemonBoss1-Sheet.png" id="body"]
+[ext_resource type="Script" uid="uid://c0l1q0mtilw4k" path="res://Entity/Enemy/Boss/DemonBoss.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://bm20aruvkuvfa" path="res://asset/DemonBoss_Sword.png" id="sword"]
+
+[sub_resource type="AtlasTexture" id="Idle0"]
+atlas = ExtResource("body")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Idle1"]
+atlas = ExtResource("body")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Idle2"]
+atlas = ExtResource("body")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Idle3"]
+atlas = ExtResource("body")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Idle4"]
+atlas = ExtResource("body")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Idle5"]
+atlas = ExtResource("body")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Idle6"]
+atlas = ExtResource("body")
+region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Idle7"]
+atlas = ExtResource("body")
+region = Rect2(700, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="IdleFrames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle7")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 9.0
+}]
+
+[sub_resource type="CircleShape2D" id="Feet"]
+radius = 9.0
+
+[sub_resource type="CapsuleShape2D" id="Body"]
+radius = 13.0
+height = 42.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5km4o"]
+resource_local_to_scene = true
+
+[node name="DemonBoss" unique_id=635991989 instance=ExtResource("base")]
+collision_layer = 0
+script = ExtResource("script")
+boss_display_name = "쌍수의 아지노스"
+automatic_patterns = true
+experience_reward = 650
+gold_reward = 65
+detection_range = 800.0
+waiting_distance = 96.0
+waiting_move_multiplier = 0.55
+melee_lunge_distance = 12.0
+melee_lunge_duration = 0.12
+move_speed = 225.0
+max_health = 900
+health = 900
+strength = 26
+defense = 19
+magic_power = 21
+magic_defense = 14
+dash_afterimage_interval = 0.042
+dash_afterimage_lifetime = 0.24
+dash_afterimage_color = Color(1, 0.13, 0.22, 0.65)
+hit_knockback_power = 0.0
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=1169414467]
+position = Vector2(0, -10)
+sprite_frames = SubResource("IdleFrames")
+
+[node name="RearSword" type="Node2D" parent="AnimatedSprite2D" index="0" unique_id=19748754]
+show_behind_parent = true
+
+[node name="Blade" type="Sprite2D" parent="AnimatedSprite2D/RearSword" index="0" unique_id=1673580289]
+self_modulate = Color(0.43, 0.33, 0.43, 1)
+position = Vector2(12, -5)
+texture = ExtResource("sword")
+
+[node name="FrontSword" type="Node2D" parent="AnimatedSprite2D" index="1" unique_id=10502229]
+
+[node name="Blade" type="Sprite2D" parent="AnimatedSprite2D/FrontSword" index="0" unique_id=1180330033]
+position = Vector2(12, -5)
+texture = ExtResource("sword")
+
+[node name="AnimationTree" parent="." index="3"]
+parameters/Attack01/attack_speed/scale = 1.0
+parameters/Attack02/attack_speed/scale = 1.0
+parameters/Attack03/attack_speed/scale = 1.0
+
+[node name="CollisionShape2D" parent="." index="4" unique_id=1186498414]
+shape = SubResource("Feet")
+
+[node name="CollisionShape2D" parent="Hitbox" parent_id_path=PackedInt32Array(819941118) index="0" unique_id=1755654025]
+position = Vector2(0, -19)
+shape = SubResource("Body")
+
+[node name="EnemyHpbar" parent="." index="6" unique_id=778699842]
+visible = false
+
+[node name="CollisionShape2D" parent="DetectionArea" parent_id_path=PackedInt32Array(1975006559) index="0" unique_id=1688448010]
+shape = SubResource("CircleShape2D_5km4o")
+
+[node name="BossHealth" type="CanvasLayer" parent="." index="10" unique_id=1662564097]
+layer = 5
+
+[node name="HealthBar" type="ProgressBar" parent="BossHealth" index="0" unique_id=761440635]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 36.0
+offset_right = 220.0
+offset_bottom = 52.0
+mouse_filter = 2
+show_percentage = false
+
+[node name="Name" type="Label" parent="BossHealth" index="1" unique_id=2523813]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 12.0
+offset_right = 240.0
+offset_bottom = 34.0
+horizontal_alignment = 1

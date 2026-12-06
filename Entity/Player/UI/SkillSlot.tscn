@@ -1,0 +1,115 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://Entity/Player/UI/SkillSlot.gd" id="script"]
+[sub_resource type="StyleBoxFlat" id="Panel"]
+bg_color = Color(0.025, 0.045, 0.065, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.52, 0.57, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+[sub_resource type="StyleBoxFlat" id="IconPanel"]
+bg_color = Color(0.06,0.1,0.14,1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32,0.63,0.65,1)
+[sub_resource type="StyleBoxFlat" id="KeyPanel"]
+bg_color = Color(0.02,0.04,0.06,0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45,0.65,0.7,1)
+[sub_resource type="StyleBoxFlat" id="Track"]
+bg_color = Color(0.1,0.16,0.2,1)
+[sub_resource type="StyleBoxFlat" id="Fill"]
+bg_color = Color(0.35,0.9,0.74,1)
+[node name="SkillSlot" type="Panel"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -150.0
+offset_right = 160.0
+offset_bottom = -50.0
+mouse_filter = 2
+script = ExtResource("script")
+theme_override_styles/panel = SubResource("Panel")
+[node name="IconFrame" type="Panel" parent="."]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 88.0
+offset_bottom = 88.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("IconPanel")
+[node name="Icon" type="TextureRect" parent="IconFrame"]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 70.0
+offset_bottom = 70.0
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+[node name="CooldownCover" type="ColorRect" parent="IconFrame"]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 70.0
+offset_bottom = 70.0
+color = Color(0.015,0.025,0.04,0.74)
+mouse_filter = 2
+[node name="Countdown" type="Label" parent="IconFrame"]
+offset_left = 0.0
+offset_top = 12.0
+offset_right = 76.0
+offset_bottom = 58.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 27
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+theme_override_constants/outline_size = 5
+mouse_filter = 2
+[node name="KeyBadge" type="Panel" parent="IconFrame"]
+offset_left = -4.0
+offset_top = 52.0
+offset_right = 24.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("KeyPanel")
+[node name="Key" type="Label" parent="IconFrame/KeyBadge"]
+offset_right = 28.0
+offset_bottom = 28.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+text = "Q"
+mouse_filter = 2
+[node name="SkillName" type="Label" parent="."]
+offset_left = 104.0
+offset_top = 14.0
+offset_right = 304.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 19
+mouse_filter = 2
+[node name="Status" type="Label" parent="."]
+offset_left = 104.0
+offset_top = 44.0
+offset_right = 304.0
+offset_bottom = 68.0
+theme_override_font_sizes/font_size = 16
+mouse_filter = 2
+[node name="Progress" type="ProgressBar" parent="."]
+offset_left = 104.0
+offset_top = 77.0
+offset_right = 304.0
+offset_bottom = 84.0
+mouse_filter = 2
+show_percentage = false
+theme_override_styles/background = SubResource("Track")
+theme_override_styles/fill = SubResource("Fill")

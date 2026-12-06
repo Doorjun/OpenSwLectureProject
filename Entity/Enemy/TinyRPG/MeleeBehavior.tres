@@ -1,0 +1,27 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://cpsix8npyv7u2"]
+
+[ext_resource type="Script" uid="uid://byryt0872h7ca" path="res://Entity/Enemy/AI/Tasks/CheckHaveTarget.gd" id="1_target"]
+[ext_resource type="Script" uid="uid://dcwtx6ax1e6ya" path="res://Entity/Enemy/AI/Tasks/MoveToTarget.gd" id="2_move"]
+[ext_resource type="Script" uid="uid://ihlg8y2convo" path="res://Entity/Enemy/AI/Tasks/AttackTarget.gd" id="3_attack"]
+
+[sub_resource type="BlackboardPlan" id="Plan"]
+
+[sub_resource type="BTCondition" id="Target"]
+script = ExtResource("1_target")
+
+[sub_resource type="BTAction" id="Move"]
+script = ExtResource("2_move")
+approach_distance = 30.0
+
+[sub_resource type="BTAction" id="Attack"]
+script = ExtResource("3_attack")
+
+[sub_resource type="BTWait" id="Wait"]
+duration = 0.5
+
+[sub_resource type="BTSequence" id="Sequence"]
+children = [SubResource("Target"), SubResource("Move"), SubResource("Attack"), SubResource("Wait")]
+
+[resource]
+blackboard_plan = SubResource("Plan")
+root_task = SubResource("Sequence")

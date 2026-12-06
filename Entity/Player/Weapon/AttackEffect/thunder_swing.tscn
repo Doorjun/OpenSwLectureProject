@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entity/Player/Weapon/AttackEffect/hammer_swing.tscn" id="1_base"]
+
+[sub_resource type="Shader" id="Shader_thunder"]
+code = "shader_type canvas_item;
+void fragment() {
+	float brightness = max(COLOR.r, max(COLOR.g, COLOR.b));
+	COLOR.rgb = vec3(0.55, 0.88, 1.0) * brightness;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Material_thunder"]
+shader = SubResource("Shader_thunder")
+
+[node name="ThunderSwing" instance=ExtResource("1_base")]
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+material = SubResource("Material_thunder")

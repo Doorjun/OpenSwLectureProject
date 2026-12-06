@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bswmman7rdp5o"]
+
+[ext_resource type="Texture2D" uid="uid://cp8f7emi4xas0" path="res://asset/PixelCrawler/Effects/impact_spark_48.png" id="1_cro8f"]
+[ext_resource type="Script" path="res://Entity/Effects/HitEffect.gd" id="2_hit"]
+[ext_resource type="AudioStream" path="res://Audio/Sources/kenney_impact-sounds/Audio/impactMetal_light_002.ogg" id="3_sound"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vs658"]
+atlas = ExtResource("1_cro8f")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8cqk7"]
+atlas = ExtResource("1_cro8f")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g0x4"]
+atlas = ExtResource("1_cro8f")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jmck"]
+atlas = ExtResource("1_cro8f")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t173l"]
+atlas = ExtResource("1_cro8f")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwc3k"]
+atlas = ExtResource("1_cro8f")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hit"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vs658")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8cqk7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6g0x4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jmck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t173l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwc3k")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 24.0
+}]
+
+[node name="SlashHit" type="AnimatedSprite2D" unique_id=22458662]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_hit")
+animation = &"hit"
+autoplay = "hit"
+
+script = ExtResource("2_hit")
+hit_sound = ExtResource("3_sound")

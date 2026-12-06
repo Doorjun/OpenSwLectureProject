@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3 uid="uid://b5pyivcusj8ko"]
+
+[ext_resource type="Script" uid="uid://b7h61k4hdm6wu" path="res://Entity/Items/WeaponItemData.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dldbg0micajd" path="res://Entity/Player/Weapon/Sword.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://v8i72hqm8t8a" path="res://asset/PixelCrawler/Weapons/Wood/WoodGreatSword.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+display_name = "나무 대검"
+icon = ExtResource("3")
+weapon_scene = ExtResource("2")

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MenuTheme" format=3]
+
+[ext_resource type="Script" path="res://addons/settings_menus/resources/menu_theme.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://UI/Title/DungeonEntrance.png" id="2_entrance"]
+
+[resource]
+script = ExtResource("1_menu")
+bg_color = Color(0.025, 0.041, 0.055, 1)
+panel_bg = Color(0.052, 0.070, 0.086, 0.97)
+panel_border = Color(0.38, 0.29, 0.22, 1)
+accent = Color(0.86, 0.63, 0.39, 1)
+accent_hover = Color(0.97, 0.78, 0.52, 1)
+text = Color(0.96, 0.89, 0.76, 1)
+text_dim = Color(0.70, 0.70, 0.66, 1)
+button_bg = Color(0.055, 0.080, 0.099, 0.90)
+button_bg_hover = Color(0.117, 0.150, 0.171, 0.98)
+button_bg_pressed = Color(0.073, 0.096, 0.116, 1)
+slider_track = Color(0.11, 0.14, 0.16, 1)
+slider_fill = Color(0.72, 0.50, 0.30, 1)
+title_font_size = 106
+heading_font_size = 30
+body_font_size = 19
+button_font_size = 25
+panel_corner_radius = 4
+panel_padding = 24
+menu_max_width = 480
+game_title = "Ashen\nDepths"
+background_texture = ExtResource("2_entrance")

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="Gradient_spark"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_spark"]
+gradient = SubResource("Gradient_spark")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Material_light"]
+blend_mode = 1
+
+[node name="RevealBurst" type="CPUParticles2D"]
+material = SubResource("Material_light")
+emitting = false
+amount = 18
+lifetime = 0.62
+one_shot = true
+explosiveness = 0.95
+texture = SubResource("Texture_spark")
+emission_shape = 1
+emission_sphere_radius = 24.0
+spread = 180.0
+gravity = Vector2(0, 18)
+initial_velocity_min = 30.0
+initial_velocity_max = 85.0
+scale_amount_min = 0.22
+scale_amount_max = 0.8
+color_ramp = SubResource("Gradient_fade")

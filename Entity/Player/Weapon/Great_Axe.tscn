@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entity/Player/Weapon/WoodAxe.tscn" id="1_axe"]
+[ext_resource type="Script" path="res://Entity/Player/Weapon/Charging/ChargedWeapon.gd" id="2_charge"]
+[ext_resource type="Texture2D" path="res://asset/PixelCrawler/Weapons/Bone/Great_Axe.png" id="3_sprite"]
+[ext_resource type="Resource" path="res://Entity/Player/Weapon/Charging/GreatAxeCharge.tres" id="4_settings"]
+
+[node name="GreatAxe" instance=ExtResource("1_axe")]
+script = ExtResource("2_charge")
+charge_data = ExtResource("4_settings")
+max_combo = 0
+
+[node name="AxeSprite" parent="AttackPivot/Hand1Pivot/Hand 1" index="0"]
+texture = ExtResource("3_sprite")

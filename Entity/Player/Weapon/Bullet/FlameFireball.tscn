@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Entity/Player/Weapon/Bullet/FlameFireball.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://asset/Effect/proj_fireball_sheet.png" id="2_sheet"]
+[ext_resource type="PackedScene" path="res://Entity/Player/Weapon/Bullet/Variants/EmberBurst.tscn" id="3_burst"]
+
+[sub_resource type="AtlasTexture" id="Frame_0"]
+atlas = ExtResource("2_sheet")
+region = Rect2(30, 30, 40, 40)
+
+[sub_resource type="AtlasTexture" id="Frame_1"]
+atlas = ExtResource("2_sheet")
+region = Rect2(130, 30, 40, 40)
+
+[sub_resource type="AtlasTexture" id="Frame_2"]
+atlas = ExtResource("2_sheet")
+region = Rect2(230, 30, 40, 40)
+
+[sub_resource type="AtlasTexture" id="Frame_3"]
+atlas = ExtResource("2_sheet")
+region = Rect2(330, 30, 40, 40)
+
+[sub_resource type="AtlasTexture" id="Frame_4"]
+atlas = ExtResource("2_sheet")
+region = Rect2(430, 30, 40, 40)
+
+[sub_resource type="AtlasTexture" id="Frame_5"]
+atlas = ExtResource("2_sheet")
+region = Rect2(530, 30, 40, 40)
+
+[sub_resource type="SpriteFrames" id="Frames_fire"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("Frame_0")}, {"duration": 1.0, "texture": SubResource("Frame_1")}, {"duration": 1.0, "texture": SubResource("Frame_2")}, {"duration": 1.0, "texture": SubResource("Frame_3")}, {"duration": 1.0, "texture": SubResource("Frame_4")}, {"duration": 1.0, "texture": SubResource("Frame_5")}], "loop": true, "name": &"fly", "speed": 18.0}]
+
+[sub_resource type="CircleShape2D" id="Shape_fire"]
+radius = 4.0
+
+[node name="FlameFireball" type="Node2D"]
+script = ExtResource("1_script")
+damage_affinity = 2
+splash_radius = 20.0
+splash_effect = ExtResource("3_burst")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("Frames_fire")
+animation = &"fly"
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("Shape_fire")
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]

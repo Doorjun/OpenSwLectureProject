@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entity/StatusEffects/Effects/PoisonBurst.tscn" id="1"]
+
+[node name="BleedBurst" instance=ExtResource("1")]
+amount = 8
+lifetime = 0.38
+explosiveness = 1.0
+emission_sphere_radius = 2.0
+spread = 128.0
+gravity = Vector2(0, 115)
+initial_velocity_min = 32.0
+initial_velocity_max = 62.0
+scale_amount_min = 0.14
+scale_amount_max = 0.32
+color = Color(1, 0.15, 0.22, 1)

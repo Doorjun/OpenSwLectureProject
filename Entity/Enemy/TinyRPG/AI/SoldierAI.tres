@@ -1,0 +1,49 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://dp2y5rx7cvvwk"]
+
+[ext_resource type="Script" uid="uid://ihlg8y2convo" path="res://Entity/Enemy/AI/Tasks/AttackTarget.gd" id="attack"]
+[ext_resource type="Script" uid="uid://bnll75062k22b" path="res://Entity/Enemy/AI/Tasks/TargetDistance.gd" id="distance"]
+[ext_resource type="Script" uid="uid://3i0tnxirghe5" path="res://Entity/Enemy/AI/Tasks/FleeFromTarget.gd" id="flee"]
+[ext_resource type="Script" uid="uid://dcwtx6ax1e6ya" path="res://Entity/Enemy/AI/Tasks/MoveToTarget.gd" id="move"]
+[ext_resource type="Script" uid="uid://byryt0872h7ca" path="res://Entity/Enemy/AI/Tasks/CheckHaveTarget.gd" id="target"]
+
+[sub_resource type="BlackboardPlan" id="Plan"]
+
+[sub_resource type="BTCondition" id="Target"]
+script = ExtResource("target")
+
+[sub_resource type="BTAction" id="Approach"]
+script = ExtResource("move")
+approach_distance = 240.0
+
+[sub_resource type="BTCondition" id="TooClose"]
+script = ExtResource("distance")
+maximum_distance = 140.0
+
+[sub_resource type="BTAction" id="Retreat"]
+script = ExtResource("flee")
+flee_duration = 0.45
+
+[sub_resource type="BTSequence" id="RetreatIfClose"]
+children = [SubResource("TooClose"), SubResource("Retreat")]
+
+[sub_resource type="BTCondition" id="FarEnough"]
+script = ExtResource("distance")
+minimum_distance = 140.0
+
+[sub_resource type="BTSelector" id="Spacing"]
+children = [SubResource("RetreatIfClose"), SubResource("FarEnough")]
+
+[sub_resource type="BTAction" id="Shoot"]
+script = ExtResource("attack")
+animation_name = &"Attack03"
+start_distance = 320.0
+
+[sub_resource type="BTWait" id="Reload"]
+duration = 0.9
+
+[sub_resource type="BTSequence" id="Root"]
+children = [SubResource("Target"), SubResource("Approach"), SubResource("Spacing"), SubResource("Shoot"), SubResource("Reload")]
+
+[resource]
+blackboard_plan = SubResource("Plan")
+root_task = SubResource("Root")

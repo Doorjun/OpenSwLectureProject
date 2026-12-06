@@ -1,0 +1,76 @@
+[gd_scene format=4 uid="uid://c27no2rcm5mwc"]
+
+[ext_resource type="Script" uid="uid://h4asdovk2pa5" path="res://Dungeon/Modules/DungeonModule.gd" id="1_a05mo"]
+[ext_resource type="Script" uid="uid://stqd17aqpf34" path="res://Dungeon/Modules/RoomDoor.gd" id="2_w0x15"]
+[ext_resource type="TileSet" uid="uid://pf1lmntmxq3s" path="res://Dungeon/Tiles/Ground.tres" id="3_0xrsv"]
+[ext_resource type="TileSet" uid="uid://fdtotska2pmc" path="res://Dungeon/Tiles/Carpet.tres" id="4_0xrsv"]
+[ext_resource type="TileSet" uid="uid://cq1wapf84f04h" path="res://Dungeon/Tiles/Wall.tres" id="4_iacmv"]
+[ext_resource type="Script" uid="uid://de4uu3qo70kha" path="res://Dungeon/Modules/ModuleBounds.gd" id="5_brlr8"]
+[ext_resource type="TileSet" uid="uid://bjjec2se0halg" path="res://Dungeon/Tiles/Props.tres" id="6_iacmv"]
+[ext_resource type="Script" uid="uid://ce217hykl82bc" path="res://Dungeon/Modules/ConnectionPoint.gd" id="6_rc24t"]
+
+[sub_resource type="Resource" id="Resource_0xrsv"]
+script = ExtResource("2_w0x15")
+direction = 3
+cell = Vector2i(0, 2)
+depth = 0
+max_width = 3
+
+[sub_resource type="Resource" id="Resource_iacmv"]
+script = ExtResource("2_w0x15")
+direction = 1
+cell = Vector2i(11, 2)
+depth = 0
+max_width = 3
+
+[node name="StraightHorizontal" type="Node2D" unique_id=969355143]
+y_sort_enabled = true
+script = ExtResource("1_a05mo")
+bounds = Rect2i(0, -2, 12, 7)
+doors = Array[ExtResource("2_w0x15")]([SubResource("Resource_0xrsv"), SubResource("Resource_iacmv")])
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=152333987]
+z_index = -2
+tile_map_data = PackedByteArray("AAAAAAEAAAAFAAAAAAAAAAIAAAAFAAEAAAAAAAMAAAAFAAIAAAABAAEAAAAFAAAAAAABAAIAAAAFAAEAAAABAAMAAAAFAAIAAAACAAEAAAAFAAAAAAACAAIAAAAFAAEAAAACAAMAAAAFAAIAAAADAAEAAAAFAAAAAAADAAIAAAAFAAEAAAADAAMAAAAFAAIAAAAEAAEAAAAFAAAAAAAEAAIAAAAFAAEAAAAEAAMAAAAFAAIAAAAFAAEAAAAFAAAAAAAFAAIAAAAFAAEAAAAFAAMAAAAFAAIAAAAGAAEAAAAFAAAAAAAGAAIAAAAFAAEAAAAGAAMAAAAFAAIAAAAHAAEAAAAFAAAAAAAHAAIAAAAFAAEAAAAHAAMAAAAFAAIAAAAIAAEAAAAFAAAAAAAIAAIAAAAFAAEAAAAIAAMAAAAFAAIAAAAJAAEAAAAFAAAAAAAJAAIAAAAFAAEAAAAJAAMAAAAFAAIAAAAKAAEAAAAFAAAAAAAKAAIAAAAFAAEAAAAKAAMAAAAFAAIAAAALAAEAAAAFAAAAAAALAAIAAAAFAAEAAAALAAMAAAAFAAIAAAA=")
+tile_set = ExtResource("3_0xrsv")
+
+[node name="Carpet" type="TileMapLayer" parent="." unique_id=1474607737]
+z_index = -1
+tile_set = ExtResource("4_0xrsv")
+
+[node name="Wall" type="TileMapLayer" parent="." unique_id=501471961]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAIAAAABAAAAAAABAAIAAAAAAAQAAAABAAMAAAABAAQAAAABAAMAAAACAAAAAAABAAIAAAACAAQAAAABAAMAAAADAAAAAAABAAIAAAADAAQAAAABAAMAAAAEAAAAAAABAAIAAAAEAAQAAAABAAMAAAAFAAAAAAABAAIAAAAFAAQAAAABAAMAAAAGAAAAAAABAAIAAAAGAAQAAAABAAMAAAAHAAAAAAABAAIAAAAHAAQAAAABAAMAAAAIAAAAAAABAAIAAAAIAAQAAAABAAMAAAAJAAAAAAABAAIAAAAJAAQAAAABAAMAAAAKAAAAAAABAAIAAAAKAAQAAAABAAMAAAALAAAAAAABAAIAAAALAAQAAAABAAMAAAAAAP7/AAABAAAAAAAAAP//AAABAAEAAAABAP7/AAABAAAAAAABAP//AAABAAEAAAACAP7/AAABAAAAAAACAP//AAABAAEAAAADAP7/AAABAAAAAAADAP//AAABAAEAAAAEAP7/AAABAAAAAAAEAP//AAABAAEAAAAFAP7/AAABAAAAAAAFAP//AAABAAEAAAAGAP7/AAABAAAAAAAGAP//AAABAAEAAAAHAP7/AAABAAAAAAAHAP//AAABAAEAAAAIAP7/AAABAAAAAAAIAP//AAABAAEAAAAJAP7/AAABAAAAAAAJAP//AAABAAEAAAAKAP7/AAABAAAAAAAKAP//AAABAAEAAAALAP7/AAABAAAAAAALAP//AAABAAEAAAA=")
+tile_set = ExtResource("4_iacmv")
+
+[node name="Props" type="TileMapLayer" parent="." unique_id=1530905052]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAGAP//AQAAAAAAAgA=")
+tile_set = ExtResource("6_iacmv")
+
+[node name="Bounds" type="Node2D" parent="." unique_id=1504914334]
+y_sort_enabled = true
+script = ExtResource("5_brlr8")
+rect = Rect2(0, -32, 192, 112)
+
+[node name="Connections" type="Node2D" parent="." unique_id=847390146]
+
+[node name="West" type="Marker2D" parent="Connections" unique_id=934847373]
+script = ExtResource("6_rc24t")
+cell = Vector2i(0, 2)
+direction = 3
+
+[node name="Gate" type="TileMapLayer" parent="Connections/West" unique_id=579061256]
+position = Vector2(-8, -8)
+tile_map_data = PackedByteArray("AAAAAP//AAABAAEAAAAAAAAAAAABAAEAAAAAAAEAAAABAAEAAAA=")
+tile_set = ExtResource("4_iacmv")
+
+[node name="East" type="Marker2D" parent="Connections" unique_id=1662083712]
+script = ExtResource("6_rc24t")
+cell = Vector2i(11, 2)
+direction = 1
+
+[node name="Gate" type="TileMapLayer" parent="Connections/East" unique_id=186682621]
+position = Vector2(-8, -8)
+tile_map_data = PackedByteArray("AAAAAP//AAABAAEAAAAAAAAAAAABAAEAAAAAAAEAAAABAAEAAAA=")
+tile_set = ExtResource("4_iacmv")

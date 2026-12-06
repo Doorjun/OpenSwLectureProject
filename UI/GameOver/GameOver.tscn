@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://UI/GameOver/GameOver.gd" id="script"]
+[node name="GameOver" type="CanvasLayer"]
+process_mode = 3
+layer = 120
+script = ExtResource("script")

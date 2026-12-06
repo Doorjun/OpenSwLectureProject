@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Entity/Player/Weapon/Bullet/bullet.gd" id="1_bullet"]
+[ext_resource type="Texture2D" path="res://asset/GeneratedFX/PoisonSpike.png" id="2_sprite"]
+[ext_resource type="Resource" path="res://Entity/StatusEffects/Poison.tres" id="3_status"]
+[ext_resource type="Script" path="res://Entity/StatusEffects/StatusEffect.gd" id="4_status_type"]
+
+[sub_resource type="RectangleShape2D" id="ProjectileShape"]
+size = Vector2(14, 7)
+
+[node name="PoisonSpike" type="Node2D"]
+script = ExtResource("1_bullet")
+damage_affinity = 2
+minimum_volley_size = 3
+default_spread = 34.0
+contact_statuses = Array[ExtResource("4_status_type")]([ExtResource("3_status")])
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_sprite")
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("ProjectileShape")
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]

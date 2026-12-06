@@ -1,0 +1,243 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://23ulkssc0npi"]
+
+[ext_resource type="Texture2D" uid="uid://0ysajk2ms3lc" path="res://asset/PixelCrawler/Entities/Npc's/Rogue/Death/Death-Sheet.png" id="Death"]
+[ext_resource type="Texture2D" uid="uid://bdvyjmvlo1kqi" path="res://asset/PixelCrawler/Entities/Npc's/Rogue/Idle/Idle-Sheet.png" id="Idle"]
+[ext_resource type="Texture2D" uid="uid://ynoa4x5kk15i" path="res://asset/PixelCrawler/Entities/Npc's/Rogue/Idle/Idle-Back.png" id="Idle_Back"]
+[ext_resource type="Texture2D" uid="uid://c0q5glkwy6qic" path="res://asset/PixelCrawler/Entities/Npc's/Rogue/Run/Run-Sheet.png" id="Run"]
+[ext_resource type="Texture2D" uid="uid://0eob736frqlg" path="res://asset/PixelCrawler/Entities/Npc's/Rogue/Run/Run-Back.png" id="Run_Back"]
+
+[sub_resource type="AtlasTexture" id="Death_0"]
+atlas = ExtResource("Death")
+region = Rect2(0, 0, 64, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Death_1"]
+atlas = ExtResource("Death")
+region = Rect2(64, 0, 64, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Death_2"]
+atlas = ExtResource("Death")
+region = Rect2(128, 0, 64, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Death_3"]
+atlas = ExtResource("Death")
+region = Rect2(192, 0, 64, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Death_4"]
+atlas = ExtResource("Death")
+region = Rect2(256, 0, 64, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Death_5"]
+atlas = ExtResource("Death")
+region = Rect2(320, 0, 64, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = ExtResource("Idle")
+region = Rect2(0, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = ExtResource("Idle")
+region = Rect2(32, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = ExtResource("Idle")
+region = Rect2(64, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = ExtResource("Idle")
+region = Rect2(96, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Idle_Back_0"]
+atlas = ExtResource("Idle_Back")
+region = Rect2(0, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Idle_Back_1"]
+atlas = ExtResource("Idle_Back")
+region = Rect2(32, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Idle_Back_2"]
+atlas = ExtResource("Idle_Back")
+region = Rect2(64, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Idle_Back_3"]
+atlas = ExtResource("Idle_Back")
+region = Rect2(96, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Run_0"]
+atlas = ExtResource("Run")
+region = Rect2(16, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Run_1"]
+atlas = ExtResource("Run")
+region = Rect2(80, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Run_2"]
+atlas = ExtResource("Run")
+region = Rect2(144, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Run_3"]
+atlas = ExtResource("Run")
+region = Rect2(208, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Run_4"]
+atlas = ExtResource("Run")
+region = Rect2(272, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Run_5"]
+atlas = ExtResource("Run")
+region = Rect2(336, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Run_Back_0"]
+atlas = ExtResource("Run_Back")
+region = Rect2(16, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Run_Back_1"]
+atlas = ExtResource("Run_Back")
+region = Rect2(80, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Run_Back_2"]
+atlas = ExtResource("Run_Back")
+region = Rect2(144, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Run_Back_3"]
+atlas = ExtResource("Run_Back")
+region = Rect2(208, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Run_Back_4"]
+atlas = ExtResource("Run_Back")
+region = Rect2(272, 32, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Run_Back_5"]
+atlas = ExtResource("Run_Back")
+region = Rect2(336, 32, 32, 32)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Death_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Death_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Death_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Death_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Death_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Death_5")
+}],
+"loop": 0,
+"name": &"Death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_3")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_Back_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_Back_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_Back_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_Back_3")
+}],
+"loop": 1,
+"name": &"Idle_Back",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Run_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run_5")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Run_Back_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run_Back_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run_Back_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run_Back_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run_Back_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Run_Back_5")
+}],
+"loop": 1,
+"name": &"Run_Back",
+"speed": 10.0
+}]

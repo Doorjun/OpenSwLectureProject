@@ -1,0 +1,196 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entity/Enemy/Enemy.tscn" id="1_base"]
+[ext_resource type="Script" path="res://Entity/Enemy/TinyRPG/TinyRpgEnemy.gd" id="2_script"]
+[ext_resource type="BehaviorTree" path="res://Entity/Enemy/TinyRPG/AI/DemonAI.tres" id="3_ai"]
+[ext_resource type="Texture2D" path="res://asset/Original/Demon.png" id="tex_atlas"]
+
+
+[ext_resource type="AnimationLibrary" path="res://Entity/Enemy/TinyRPG/DemonAnimations.tres" id="body_animations"]
+
+[sub_resource type="AtlasTexture" id="Idle0"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Idle1"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Idle2"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Idle3"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Idle4"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Idle5"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Run0"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(0, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Run1"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(100, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Run2"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(200, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Run3"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(300, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Run4"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(400, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Run5"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(500, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Run6"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(600, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Run7"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(700, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack0"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(0, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack1"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(100, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack2"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(200, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack3"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(300, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack4"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(400, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack5"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(500, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack6"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(600, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Hurt0"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(0, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Hurt1"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(100, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Hurt2"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(200, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Hurt3"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(300, 300, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Death0"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(0, 400, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Death1"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(100, 400, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Death2"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(200, 400, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Death3"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(300, 400, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack020"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(0, 500, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack021"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(100, 500, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack022"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(200, 500, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack023"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(300, 500, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack024"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(400, 500, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack025"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(500, 500, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Attack026"]
+atlas = ExtResource("tex_atlas")
+region = Rect2(600, 500, 100, 100)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [
+{"frames": [{"duration": 1.0, "texture": SubResource("Idle0")}, {"duration": 1.0, "texture": SubResource("Idle1")}, {"duration": 1.0, "texture": SubResource("Idle2")}, {"duration": 1.0, "texture": SubResource("Idle3")}, {"duration": 1.0, "texture": SubResource("Idle4")}, {"duration": 1.0, "texture": SubResource("Idle5")}], "loop": true, "name": &"Idle", "speed": 8.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("Run0")}, {"duration": 1.0, "texture": SubResource("Run1")}, {"duration": 1.0, "texture": SubResource("Run2")}, {"duration": 1.0, "texture": SubResource("Run3")}, {"duration": 1.0, "texture": SubResource("Run4")}, {"duration": 1.0, "texture": SubResource("Run5")}, {"duration": 1.0, "texture": SubResource("Run6")}, {"duration": 1.0, "texture": SubResource("Run7")}], "loop": true, "name": &"Run", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("Attack0")}, {"duration": 1.0, "texture": SubResource("Attack1")}, {"duration": 1.0, "texture": SubResource("Attack2")}, {"duration": 1.0, "texture": SubResource("Attack3")}, {"duration": 1.0, "texture": SubResource("Attack4")}, {"duration": 1.0, "texture": SubResource("Attack5")}, {"duration": 1.0, "texture": SubResource("Attack6")}], "loop": false, "name": &"Attack", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("Hurt0")}, {"duration": 1.0, "texture": SubResource("Hurt1")}, {"duration": 1.0, "texture": SubResource("Hurt2")}, {"duration": 1.0, "texture": SubResource("Hurt3")}], "loop": false, "name": &"Hurt", "speed": 12.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("Death0")}, {"duration": 1.0, "texture": SubResource("Death1")}, {"duration": 1.0, "texture": SubResource("Death2")}, {"duration": 1.0, "texture": SubResource("Death3")}], "loop": false, "name": &"Death", "speed": 8.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("Attack020")}, {"duration": 1.0, "texture": SubResource("Attack021")}, {"duration": 1.0, "texture": SubResource("Attack022")}, {"duration": 1.0, "texture": SubResource("Attack023")}, {"duration": 1.0, "texture": SubResource("Attack024")}, {"duration": 1.0, "texture": SubResource("Attack025")}, {"duration": 1.0, "texture": SubResource("Attack026")}], "loop": false, "name": &"Attack02", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("Run0")}, {"duration": 1.0, "texture": SubResource("Run1")}, {"duration": 1.0, "texture": SubResource("Run2")}, {"duration": 1.0, "texture": SubResource("Run3")}, {"duration": 1.0, "texture": SubResource("Run4")}, {"duration": 1.0, "texture": SubResource("Run5")}, {"duration": 1.0, "texture": SubResource("Run6")}, {"duration": 1.0, "texture": SubResource("Run7")}], "loop": true, "name": &"Walk", "speed": 10.0},
+{"frames": [{"duration": 1.0, "texture": SubResource("Attack0")}, {"duration": 1.0, "texture": SubResource("Attack1")}, {"duration": 1.0, "texture": SubResource("Attack2")}, {"duration": 1.0, "texture": SubResource("Attack3")}, {"duration": 1.0, "texture": SubResource("Attack4")}, {"duration": 1.0, "texture": SubResource("Attack5")}, {"duration": 1.0, "texture": SubResource("Attack6")}], "loop": false, "name": &"Attack01", "speed": 10.0},
+]
+
+[node name="Demon" node_paths=PackedStringArray("equipped_weapon") instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+equipped_weapon = NodePath("")
+move_speed = 100.0
+max_health = 110
+health = 110
+strength = 16
+experience_reward = 40
+detection_range = 360.0
+attack_range = 38.0
+
+[node name="BTPlayer" parent="." index="0"]
+behavior_tree = ExtResource("3_ai")
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+position = Vector2(0, -13.5)
+scale = Vector2(1.5, 1.5)
+texture_filter = 1
+sprite_frames = SubResource("Frames")
+animation = &"Idle"
+
+[node name="wood_bow" parent="." index="7"]
+visible = false
+process_mode = 4
+
+[node name="NavigationAgent2D" parent="." index="8"]
+debug_enabled = false
+
+[node name="AnimationPlayer" parent="." index="2"]
+libraries/ = ExtResource("body_animations")

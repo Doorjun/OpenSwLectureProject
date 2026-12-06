@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://clafr3d375k2v"]
+
+[ext_resource type="Script" uid="uid://bdifsdxbvpcq6" path="res://Dungeon/Generation/DungeonManager.gd" id="1_manager"]
+[ext_resource type="Script" uid="uid://cwefjk0s6ptg4" path="res://Dungeon/Presentation/DungeonMap.gd" id="2_map"]
+[ext_resource type="Script" uid="uid://cx77e0arsj7kt" path="res://Dungeon/Presentation/DungeonBlackout.gd" id="3_blackout"]
+[ext_resource type="PackedScene" uid="uid://chluk1xdv52wm" path="res://Dungeon/Authored/Rooms/CombatRoom2.tscn" id="5_dgg64"]
+[ext_resource type="PackedScene" uid="uid://cwdef2rocriuw" path="res://Dungeon/Authored/Rooms/OffsetRoom.tscn" id="5_kfmqm"]
+[ext_resource type="Resource" path="res://Dungeon/Tiles/DungeonPalette.tres" id="5_palette"]
+[ext_resource type="PackedScene" uid="uid://eroh1rpu6dyv" path="res://Dungeon/Authored/Rooms/CombatRoom3.tscn" id="6_sssde"]
+[ext_resource type="PackedScene" uid="uid://wvsl80g2gjia" path="res://Dungeon/Authored/Rooms/CombatRoom4.tscn" id="7_2hu45"]
+[ext_resource type="PackedScene" uid="uid://dbg8lrm2n3602" path="res://Dungeon/Authored/Rooms/OffsetRoom2.tscn" id="8_yjjnr"]
+[ext_resource type="Script" uid="uid://bhxd7n2o5j84x" path="res://addons/settings_menus/ui/pause_menu_ui.gd" id="16_01q05"]
+[ext_resource type="Resource" uid="uid://da5mg5mti62c1" path="res://addons/settings_menus/resources/default_menu_theme.tres" id="17_dgg64"]
+[ext_resource type="Script" uid="uid://c2umsl0om43sk" path="res://Audio/DungeonMusic.gd" id="audio_dungeon"]
+[ext_resource type="AudioStream" uid="uid://pirxppjjerh8" path="res://Audio/Sources/Original/dungeon_theme.wav" id="audio_music"]
+[ext_resource type="PackedScene" path="res://UI/Augments/AugmentSelection.tscn" id="augment_ui"]
+[ext_resource type="PackedScene" uid="uid://c27no2rcm5mwc" path="res://Dungeon/Authored/Corridors/StraightHorizontal.tscn" id="corridor_0"]
+[ext_resource type="PackedScene" uid="uid://cq643d48rv8q7" path="res://Dungeon/Authored/Corridors/StraightVertical.tscn" id="corridor_1"]
+[ext_resource type="PackedScene" uid="uid://btfv8xcj6upfo" path="res://Dungeon/Authored/Corridors/CornerNorthEast.tscn" id="corridor_2"]
+[ext_resource type="PackedScene" uid="uid://dg6fnmb8gt1q8" path="res://Dungeon/Authored/Corridors/CornerEastSouth.tscn" id="corridor_3"]
+[ext_resource type="PackedScene" uid="uid://04y8xgjlfssx" path="res://Dungeon/Authored/Corridors/CornerSouthWest.tscn" id="corridor_4"]
+[ext_resource type="PackedScene" uid="uid://cjc6dic7kv8ja" path="res://Dungeon/Authored/Corridors/CornerWestNorth.tscn" id="corridor_5"]
+[ext_resource type="PackedScene" uid="uid://dopdc0rmn8o8e" path="res://Dungeon/Authored/Corridors/DeadEndNorth.tscn" id="corridor_6"]
+[ext_resource type="PackedScene" uid="uid://geaupwg0ky76" path="res://Dungeon/Authored/Corridors/DeadEndEast.tscn" id="corridor_7"]
+[ext_resource type="PackedScene" uid="uid://dg13pfrs0iukr" path="res://Dungeon/Authored/Corridors/DeadEndSouth.tscn" id="corridor_8"]
+[ext_resource type="PackedScene" uid="uid://7gepo4r0fc78" path="res://Dungeon/Authored/Corridors/DeadEndWest.tscn" id="corridor_9"]
+[ext_resource type="PackedScene" path="res://UI/Developer/DeveloperTools.tscn" id="developer_ui"]
+[ext_resource type="PackedScene" path="res://UI/GameOver/GameOver.tscn" id="game_over_ui"]
+[ext_resource type="PackedScene" uid="uid://ur040c2pho3b" path="res://Dungeon/Authored/Rooms/StartRoom.tscn" id="room_0"]
+[ext_resource type="PackedScene" uid="uid://b46d5hnqc5rck" path="res://Dungeon/Authored/Rooms/CombatRoom.tscn" id="room_1"]
+
+[node name="Dungeon" type="Node2D" unique_id=703262933]
+script = ExtResource("1_manager")
+room_count = 7
+start_room_scene = ExtResource("room_0")
+room_scenes = Array[PackedScene]([ExtResource("room_1"), ExtResource("5_kfmqm"), ExtResource("5_dgg64"), ExtResource("6_sssde"), ExtResource("7_2hu45"), ExtResource("8_yjjnr")])
+corridor_scenes = Array[PackedScene]([ExtResource("corridor_0"), ExtResource("corridor_1"), ExtResource("corridor_2"), ExtResource("corridor_3"), ExtResource("corridor_4"), ExtResource("corridor_5"), ExtResource("corridor_6"), ExtResource("corridor_7"), ExtResource("corridor_8"), ExtResource("corridor_9")])
+tile_palette = ExtResource("5_palette")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=601531606]
+stream = ExtResource("audio_music")
+bus = &"Music"
+script = ExtResource("audio_dungeon")
+
+[node name="WorldEffects" type="CanvasLayer" parent="." unique_id=26550612]
+
+[node name="DungeonBlackout" type="Control" parent="WorldEffects" unique_id=433843272]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_blackout")
+
+[node name="DungeonUI" type="CanvasLayer" parent="." unique_id=489532344]
+layer = 11
+
+[node name="DungeonMap" type="Control" parent="DungeonUI" unique_id=560321426]
+process_physics_priority = 10
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_map")
+
+[node name="Controls" type="VBoxContainer" parent="DungeonUI" unique_id=385393886]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 130.0
+grow_horizontal = 0
+theme_override_constants/separation = 8
+
+[node name="Status" type="Label" parent="DungeonUI/Controls" unique_id=1597164246]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "던전 생성 중"
+horizontal_alignment = 2
+
+[node name="AugmentSelection" parent="." unique_id=1402781959 instance=ExtResource("augment_ui")]
+
+[node name="DeveloperTools" parent="." unique_id=1666276175 instance=ExtResource("developer_ui")]
+
+[node name="GameOver" parent="." unique_id=767100255 instance=ExtResource("game_over_ui")]
+
+[node name="PauseMenuUI" type="CanvasLayer" parent="." unique_id=1468524332]
+script = ExtResource("16_01q05")
+theme_data = ExtResource("17_dgg64")
+main_menu_scene_path = "res://UI/Title/Title.tscn"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=207214073]
+color = Color(0.34117648, 0.3529412, 0.73333335, 1)

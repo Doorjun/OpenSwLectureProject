@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="LegendaryPixelReveal" type="CPUParticles2D"]
+texture_filter = 1
+emitting = false
+amount = 96
+lifetime = 1.15
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 16.0
+spread = 180.0
+gravity = Vector2(0, 48)
+initial_velocity_min = 75.0
+initial_velocity_max = 150.0
+scale_amount_min = 7.0
+scale_amount_max = 13.0
+color = Color(1, 0.65, 0.08, 1)
+color_ramp = SubResource("Gradient_fade")
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0

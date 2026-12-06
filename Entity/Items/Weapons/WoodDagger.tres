@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3 uid="uid://2u7pmoh4igm7"]
+
+[ext_resource type="Script" uid="uid://b7h61k4hdm6wu" path="res://Entity/Items/WeaponItemData.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://Entity/Player/Weapon/WoodDagger.tscn" id="2_weapon"]
+[ext_resource type="Texture2D" uid="uid://htnju8e6titg" path="res://asset/PixelCrawler/Weapons/Wood/WoodDagger.png" id="3_icon"]
+
+[resource]
+script = ExtResource("1_data")
+display_name = "나무 단검"
+icon = ExtResource("3_icon")
+weapon_scene = ExtResource("2_weapon")

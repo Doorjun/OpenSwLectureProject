@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cy5m0mhtw8w6t"]
+
+[ext_resource type="PackedScene" uid="uid://xlu8dfo7oya1" path="res://Dungeon/Tiles/SceneCollection/Torch.tscn" id="1_rug2j"]
+[ext_resource type="Texture2D" uid="uid://ylxf0utjdber" path="res://asset/PixelCrawler/Environment/Structures/Stations/Bonfire/Bonfire_02-Sheet.png" id="2_qhkf2"]
+[ext_resource type="Texture2D" uid="uid://cv2k6j1l8k7m5" path="res://asset/Light/Ligt/256x256/256x256 textures (2).png" id="3_qhkf2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4hq1"]
+atlas = ExtResource("2_qhkf2")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtqir"]
+atlas = ExtResource("2_qhkf2")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dsbo"]
+atlas = ExtResource("2_qhkf2")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_265bq"]
+atlas = ExtResource("2_qhkf2")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wj1mh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s4hq1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtqir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dsbo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_265bq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="BoneFire" unique_id=664861406 instance=ExtResource("1_rug2j")]
+
+[node name="Body" parent="." index="0" unique_id=1685558299]
+position = Vector2(0, 0)
+sprite_frames = SubResource("SpriteFrames_wj1mh")
+
+[node name="Fire" parent="Body" index="0" unique_id=578725021]
+visible = true
+
+[node name="PointLight2D" parent="." index="1" unique_id=1494213374]
+position = Vector2(0, -10)
+shadow_item_cull_mask = 3
+texture = ExtResource("3_qhkf2")

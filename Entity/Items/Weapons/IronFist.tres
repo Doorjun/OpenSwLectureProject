@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://cbikb1e25pqxk"]
+
+[ext_resource type="Script" uid="uid://b7h61k4hdm6wu" path="res://Entity/Items/WeaponItemData.gd" id="data"]
+[ext_resource type="Texture2D" uid="uid://dvglsyfiylral" path="res://asset/PixelCrawler/Weapons/Hands/Iron_Fist.png" id="texture"]
+[ext_resource type="PackedScene" path="res://Entity/Player/Weapon/IronFist.tscn" id="weapon"]
+
+[sub_resource type="AtlasTexture" id="Icon"]
+atlas = ExtResource("texture")
+region = Rect2(0, 0, 16, 16)
+
+[resource]
+script = ExtResource("data")
+display_name = "아이언 피스트"
+icon = SubResource("Icon")
+weapon_scene = ExtResource("weapon")

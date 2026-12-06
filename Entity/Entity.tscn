@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c06hmyeg0hert"]
+
+[ext_resource type="Script" uid="uid://b6u0i0psdxx12" path="res://Entity/Entity.gd" id="1_q5pqp"]
+[ext_resource type="AudioStream" uid="uid://bt1kr0wunf0mi" path="res://Audio/Sources/Wilhelm_Scream.ogg" id="3_e1dqm"]
+[ext_resource type="AudioStream" uid="uid://dwmpjomiqs0ro" path="res://Audio/Sources/kenney_impact-sounds/Audio/impactSoft_medium_001.ogg" id="audio_hit_sound"]
+[ext_resource type="Texture2D" uid="uid://dw30fidp8p348" path="res://asset/Shadow.png" id="shadow_texture"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3xd07"]
+radius = 7.071068
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3xd07"]
+radius = 8.0
+
+[node name="Entity" type="CharacterBody2D" unique_id=350737413]
+script = ExtResource("1_q5pqp")
+motion_mode = 1
+platform_on_leave = 2
+platform_floor_layers = 0
+platform_wall_layers = 0
+hit_sound = ExtResource("audio_hit_sound")
+death_sound = ExtResource("3_e1dqm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1186498414]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_3xd07")
+
+[node name="Shadow" type="Sprite2D" parent="CollisionShape2D"]
+position = Vector2(0, 3)
+z_index = -1
+texture_filter = 1
+texture = ExtResource("shadow_texture")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=819941118]
+collision_layer = 0
+collision_mask = 0
+input_pickable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1755654025]
+position = Vector2(-1, -13)
+rotation = -0.005265782
+shape = SubResource("CapsuleShape2D_3xd07")

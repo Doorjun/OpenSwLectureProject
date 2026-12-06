@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PlayerClassData" format=3 uid="uid://cssc0t8pwg701"]
+
+[ext_resource type="Script" uid="uid://chndodxr55mfx" path="res://Entity/Player/PlayerClassData.gd" id="1_class"]
+[ext_resource type="PackedScene" uid="uid://dsnjb8t6ptgrr" path="res://Entity/Player/Weapon/WoodBow.tscn" id="2_weapon"]
+[ext_resource type="SpriteFrames" uid="uid://23ulkssc0npi" path="res://Entity/Player/Classes/ArcherFrames.tres" id="3_frames"]
+[ext_resource type="Resource" path="res://Entity/Player/Skills/MintDash.tres" id="skill"]
+
+[resource]
+script = ExtResource("1_class")
+display_name = "궁수"
+description = "나무 활로 싸웁니다. Q: 민트 크로스 돌진(힘 300%, 시전 중 무적, 재사용 12초). 스킬로 적을 처치하면 쿨타임이 초기화됩니다."
+body_frames = ExtResource("3_frames")
+class_skill = ExtResource("skill")
+starting_weapon = ExtResource("2_weapon")
+max_health = 85

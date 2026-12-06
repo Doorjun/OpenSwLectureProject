@@ -1,0 +1,25 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://du8vftp6h05kk"]
+
+[ext_resource type="Script" uid="uid://7y1oml6xwg2" path="res://Entity/Enemy/Boss/AI/RunBossHand.gd" id="hand"]
+
+[sub_resource type="BlackboardPlan" id="Plan"]
+
+[sub_resource type="BTAction" id="RightHand"]
+custom_name = "Right hand: wait / reserve token / choose pattern"
+script = ExtResource("hand")
+
+[sub_resource type="BTAction" id="LeftHand"]
+custom_name = "Left hand: wait / reserve token / choose pattern"
+script = ExtResource("hand")
+hand = 1
+
+[sub_resource type="BTParallel" id="Hands"]
+num_successes_required = 2
+num_failures_required = 2
+repeat = true
+custom_name = "Independent hands"
+children = [SubResource("RightHand"), SubResource("LeftHand")]
+
+[resource]
+blackboard_plan = SubResource("Plan")
+root_task = SubResource("Hands")

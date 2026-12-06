@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://asset/Effect/impact_dust_cloud_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="Frame_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Frame_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Frame_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Frame_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Frame_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Frame_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="Frame_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [
+{"duration": 1.0, "texture": SubResource("Frame_0")},
+{"duration": 1.0, "texture": SubResource("Frame_1")},
+{"duration": 1.0, "texture": SubResource("Frame_2")},
+{"duration": 1.0, "texture": SubResource("Frame_3")},
+{"duration": 1.0, "texture": SubResource("Frame_4")},
+{"duration": 1.0, "texture": SubResource("Frame_5")},
+{"duration": 1.0, "texture": SubResource("Frame_6")}
+],
+"loop": false,
+"name": &"Burst",
+"speed": 14.0
+}]
+
+[node name="EnemySpawnEffect" type="AnimatedSprite2D" groups=["enemy_spawn_effects"]]
+texture_filter = 1
+modulate = Color(1.0, 0.35, 0.3, 0.85)
+scale = Vector2(2.5, 2.0)
+sprite_frames = SubResource("Frames")
+animation = &"Burst"
+autoplay = "Burst"
+
+[connection signal="animation_finished" from="." to="." method="queue_free"]

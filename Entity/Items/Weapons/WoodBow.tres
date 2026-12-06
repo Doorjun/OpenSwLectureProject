@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://bi2xx2ggayuld"]
+
+[ext_resource type="Script" uid="uid://b7h61k4hdm6wu" path="res://Entity/Items/WeaponItemData.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dsnjb8t6ptgrr" path="res://Entity/Player/Weapon/WoodBow.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://cjgw42m42kvf1" path="res://asset/PixelCrawler/Weapons/Wood/WoodBow.png" id="3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 16, 32)
+
+[resource]
+script = ExtResource("1")
+display_name = "나무 활"
+icon = SubResource("AtlasTexture_icon")
+weapon_scene = ExtResource("2")

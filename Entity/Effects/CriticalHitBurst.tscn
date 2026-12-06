@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="Gradient_spark"]
+offsets = PackedFloat32Array(0, 0.25, 0.65, 1)
+colors = PackedColorArray(1, 1, 0.88, 1, 1, 0.92, 0.5, 0.96, 1, 0.69, 0.16, 0.55, 1, 0.58, 0.07, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_spark"]
+gradient = SubResource("Gradient_spark")
+width = 10
+height = 34
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.22, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.94, 1, 1, 1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="Material_glow"]
+blend_mode = 1
+
+[node name="CriticalHitBurst" type="CPUParticles2D"]
+material = SubResource("Material_glow")
+z_index = 4
+emitting = false
+amount = 14
+lifetime = 0.32
+one_shot = true
+explosiveness = 1.0
+texture = SubResource("Texture_spark")
+particle_flag_align_y = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 42.0
+initial_velocity_max = 105.0
+damping_min = 72.0
+damping_max = 125.0
+scale_amount_min = 0.26
+scale_amount_max = 0.66
+color_ramp = SubResource("Gradient_fade")

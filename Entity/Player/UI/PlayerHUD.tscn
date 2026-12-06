@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://lqbtdj782yls"]
+
+[ext_resource type="Script" uid="uid://d03hg5mdk3vxg" path="res://Entity/Player/UI/PlayerHUD.gd" id="1_script"]
+[ext_resource type="Script" path="res://Entity/Player/UI/PlayerStatsPanel.gd" id="2_stats"]
+
+[ext_resource type="PackedScene" path="res://Entity/Player/UI/SkillSlot.tscn" id="skill_slot"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.035, 0.055, 0.075, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.3, 0.34, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BarBackground"]
+bg_color = Color(0.08, 0.11, 0.14, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.3, 0.34, 1)
+
+[sub_resource type="StyleBoxFlat" id="HealthFill"]
+bg_color = Color(0.85, 0.25, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="StaminaFill"]
+bg_color = Color(0.25, 0.78, 0.66, 1)
+
+[sub_resource type="StyleBoxFlat" id="ExperienceTrack"]
+bg_color = Color(0.075, 0.105, 0.045, 1)
+
+[sub_resource type="StyleBoxFlat" id="ExperienceFill"]
+bg_color = Color(0.69, 1, 0.39, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=4318765]
+layer = 10
+script = ExtResource("1_script")
+
+[node name="ExperienceBar" type="ProgressBar" parent="."]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("ExperienceTrack")
+theme_override_styles/fill = SubResource("ExperienceFill")
+show_percentage = false
+
+[node name="ExperienceLabel" type="Label" parent="."]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -36.0
+offset_bottom = -9.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.82, 1, 0.63, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.075, 0.025, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="." unique_id=417791092]
+texture_filter = 2
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 344.0
+offset_bottom = 192.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="HealthLabel" type="Label" parent="Panel" unique_id=494204248]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 12.0
+offset_right = 120.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.97, 0.65, 0.65, 1)
+theme_override_font_sizes/font_size = 18
+text = "체력"
+
+[node name="HealthValue" type="Label" parent="Panel" unique_id=1127108933]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 12.0
+offset_right = 302.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 18
+text = "100 / 100"
+horizontal_alignment = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Panel" unique_id=2070492679]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 42.0
+offset_right = 302.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("BarBackground")
+theme_override_styles/fill = SubResource("HealthFill")
+value = 100.0
+show_percentage = false
+
+[node name="StaminaLabel" type="Label" parent="Panel" unique_id=1319785081]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 72.0
+offset_right = 152.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(0.55, 0.9, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "스태미나"
+
+[node name="StaminaValue" type="Label" parent="Panel" unique_id=1547263007]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 72.0
+offset_right = 302.0
+offset_bottom = 98.0
+theme_override_font_sizes/font_size = 18
+text = "3.0 / 3.0"
+horizontal_alignment = 2
+
+[node name="StaminaBar" type="ProgressBar" parent="Panel" unique_id=1312573809]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 102.0
+offset_right = 302.0
+offset_bottom = 116.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("BarBackground")
+theme_override_styles/fill = SubResource("StaminaFill")
+max_value = 3.0
+step = 0.001
+value = 3.0
+show_percentage = false
+
+[node name="GoldLabel" type="Label" parent="Panel"]
+offset_left = 18.0
+offset_top = 122.0
+offset_right = 152.0
+offset_bottom = 149.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.25, 1)
+theme_override_font_sizes/font_size = 18
+text = "골드"
+
+[node name="GoldValue" type="Label" parent="Panel"]
+offset_left = 156.0
+offset_top = 122.0
+offset_right = 302.0
+offset_bottom = 149.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.45, 1)
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 2
+
+[node name="ClassStatus" type="Label" parent="Panel"]
+visible = false
+offset_left = 18.0
+offset_top = 154.0
+offset_right = 302.0
+offset_bottom = 181.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="Stats" type="PanelContainer" parent="."]
+visible = false
+offset_left = 24.0
+offset_top = 240.0
+offset_right = 384.0
+offset_bottom = 240.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+script = ExtResource("2_stats")
+
+[node name="Margin" type="MarginContainer" parent="Stats"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 20
+
+[node name="Content" type="VBoxContainer" parent="Stats/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="Stats/Margin/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "캐릭터 스탯"
+
+[node name="Rows" type="GridContainer" parent="Stats/Margin/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 26
+theme_override_constants/v_separation = 5
+columns = 2
+
+[node name="SkillSlot" parent="." instance=ExtResource("skill_slot")]

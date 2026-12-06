@@ -1,0 +1,55 @@
+[gd_scene format=4 uid="uid://dopdc0rmn8o8e"]
+
+[ext_resource type="Script" uid="uid://h4asdovk2pa5" path="res://Dungeon/Modules/DungeonModule.gd" id="1_lfrlo"]
+[ext_resource type="Script" uid="uid://stqd17aqpf34" path="res://Dungeon/Modules/RoomDoor.gd" id="2_cgl64"]
+[ext_resource type="TileSet" uid="uid://pf1lmntmxq3s" path="res://Dungeon/Tiles/Ground.tres" id="3_cxwho"]
+[ext_resource type="TileSet" uid="uid://fdtotska2pmc" path="res://Dungeon/Tiles/Carpet.tres" id="4_cxwho"]
+[ext_resource type="TileSet" uid="uid://cq1wapf84f04h" path="res://Dungeon/Tiles/Wall.tres" id="4_t5qjd"]
+[ext_resource type="Script" uid="uid://de4uu3qo70kha" path="res://Dungeon/Modules/ModuleBounds.gd" id="5_4a2iv"]
+[ext_resource type="Script" uid="uid://ce217hykl82bc" path="res://Dungeon/Modules/ConnectionPoint.gd" id="6_2fiw1"]
+[ext_resource type="TileSet" uid="uid://bjjec2se0halg" path="res://Dungeon/Tiles/Props.tres" id="6_t5qjd"]
+
+[sub_resource type="Resource" id="Resource_cxwho"]
+script = ExtResource("2_cgl64")
+cell = Vector2i(2, 0)
+depth = 0
+max_width = 3
+
+[node name="DeadEndNorth" type="Node2D" unique_id=42233426]
+y_sort_enabled = true
+script = ExtResource("1_lfrlo")
+bounds = Rect2i(0, 0, 5, 7)
+doors = Array[ExtResource("2_cgl64")]([SubResource("Resource_cxwho")])
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=390108932]
+z_index = -2
+tile_map_data = PackedByteArray("AAABAAAAAAAFAAEAAAABAAEAAAAFAAEAAAABAAIAAAAFAAEAAAABAAMAAAAFAAEAAAABAAQAAAAFAAEAAAABAAUAAAAFAAEAAAACAAAAAAAFAAEAAAACAAEAAAAFAAEAAAACAAIAAAAFAAEAAAACAAMAAAAFAAEAAAACAAQAAAAFAAEAAAACAAUAAAAFAAEAAAADAAAAAAAFAAEAAAADAAEAAAAFAAEAAAADAAIAAAAFAAEAAAADAAMAAAAFAAEAAAADAAQAAAAFAAEAAAADAAUAAAAFAAEAAAA=")
+tile_set = ExtResource("3_cxwho")
+
+[node name="Carpet" type="TileMapLayer" parent="." unique_id=1032015176]
+z_index = -1
+tile_set = ExtResource("4_cxwho")
+
+[node name="Wall" type="TileMapLayer" parent="." unique_id=697442323]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAAAAAADAAUAAAAAAAEAAAADAAUAAAAAAAIAAAADAAUAAAAAAAMAAAADAAUAAAAAAAQAAAADAAUAAAAAAAUAAAADAAUAAAAAAAYAAAADAAYAAAABAAYAAAABAAMAAAACAAYAAAABAAMAAAADAAYAAAABAAMAAAAEAAAAAAAEAAUAAAAEAAEAAAAEAAUAAAAEAAIAAAAEAAUAAAAEAAMAAAAEAAUAAAAEAAQAAAAEAAUAAAAEAAUAAAAEAAUAAAAEAAYAAAAEAAYAAAABAAQAAAAEAAEAAAABAAUAAAAEAAIAAAACAAQAAAAFAAEAAAACAAUAAAAFAAIAAAADAAQAAAAGAAEAAAADAAUAAAAGAAIAAAABAAAAAAAEAAEAAAACAAAAAAAFAAEAAAADAAAAAAAGAAEAAAABAAEAAAAEAAEAAAACAAEAAAAFAAEAAAADAAEAAAAGAAEAAAABAAIAAAAEAAEAAAACAAIAAAAFAAEAAAADAAIAAAAGAAEAAAABAAMAAAAEAAEAAAACAAMAAAAFAAEAAAADAAMAAAAGAAEAAAA=")
+tile_set = ExtResource("4_t5qjd")
+
+[node name="Props" type="TileMapLayer" parent="." unique_id=276768523]
+y_sort_enabled = true
+tile_set = ExtResource("6_t5qjd")
+
+[node name="Bounds" type="Node2D" parent="." unique_id=2034350178]
+script = ExtResource("5_4a2iv")
+rect = Rect2(0, 0, 80, 112)
+
+[node name="Connections" type="Node2D" parent="." unique_id=1596963593]
+
+[node name="North" type="Marker2D" parent="Connections" unique_id=622917380]
+script = ExtResource("6_2fiw1")
+cell = Vector2i(2, 0)
+
+[node name="Gate" type="TileMapLayer" parent="Connections/North" unique_id=1599030128]
+position = Vector2(-8, -8)
+tile_map_data = PackedByteArray("AAD//wAAAAABAAEAAAAAAAAAAAABAAEAAAABAAAAAAABAAEAAAA=")
+tile_set = ExtResource("4_t5qjd")

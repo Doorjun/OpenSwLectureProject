@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://c17ctbumg4cga"]
+
+[ext_resource type="PackedScene" path="res://Entity/Player/Skills/SkySlash.tscn" id="effect"]
+[ext_resource type="Texture2D" uid="uid://db2hkqpd72rfg" path="res://asset/AI_Generated_Effect/SkySlash.png" id="icon_sheet"]
+[ext_resource type="Script" uid="uid://bvoyehnttne4m" path="res://Entity/Player/Skills/ClassSkill.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="SkillIcon"]
+atlas = ExtResource("icon_sheet")
+region = Rect2(128, 0, 64, 64)
+
+[resource]
+script = ExtResource("script")
+icon = SubResource("SkillIcon")
+display_name = "천공 베기"
+description = "전방을 크게 베어 힘의 500% 물리 피해를 주고 적 탄막을 지웁니다."
+effect_scene = ExtResource("effect")
+reach = 96.0

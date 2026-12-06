@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Entity/Items/WeaponPickup.tscn" id="1"]
+[ext_resource type="Script" path="res://Entity/NPC/Shopkeeper.gd" id="2"]
+[ext_resource type="Texture2D" path="res://asset/PixelCrawler/Entities/Npc's/Citizen_F/Peasant_A/Idle/Idle-Sheet.png" id="3"]
+
+[sub_resource type="CanvasItemMaterial" id="NpcMaterial"]
+light_mode = 1
+
+[node name="Shopkeeper" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Icon" parent="." index="0"]
+material = SubResource("NpcMaterial")
+position = Vector2(0, -16)
+scale = Vector2(1, 1)
+modulate = Color(1, 1, 1, 1)
+texture = ExtResource("3")
+hframes = 4
+
+[node name="Prompt" parent="." index="1"]
+offset_top = -52.0
