@@ -97,7 +97,6 @@
 | pixelfx | Patch 및 Hugo Duprez · 픽셀 아트 효과 | MIT · [원본 프로젝트](https://github.com/patch-gg/pixelfx) · [라이선스 원문](https://github.com/patch-gg/pixelfx/blob/main/LICENSE) |
 | Impact Sounds | Kenney · 발걸음, 피격 및 타격 효과음 | CC0 1.0 · [원본 팩](https://kenney.nl/assets/impact-sounds) · [동봉 라이선스](Audio/Sources/kenney_impact-sounds/License.txt) |
 | RPG Audio | Kenney · 메뉴 클릭 등 효과음 | CC0 1.0 · [원본 팩](https://kenney.nl/assets/rpg-audio) · [동봉 라이선스](Audio/Sources/kenney_rpg-audio/License.txt) |
-| Wilhelm Scream | 엔티티 효과음 | 저장소 크레딧에 CC0로 기록되어 있으며, 정확한 다운로드 출처는 확인이 필요합니다. [저장소 크레딧](Audio/Credits.txt) · [Wikimedia Commons의 동명 음원](https://commons.wikimedia.org/wiki/File:Wilhelm_Scream.ogg) |
 | Pixel Crawler | Anokolisa · 던전 타일과 소품 | 게임 사용 및 수정 허용, 에셋 자체 판매 제한 · [원작자 페이지](https://anokolisa.itch.io/dungeon-crawler-pixel-art-asset-pack) · [동봉 약관](asset/PixelCrawler/Terms.txt) |
 | 오리지널 적 스프라이트 | 병사, 오크, 악마, 블러드 몬스터 | 프로젝트용으로 AI 이미지를 생성하고 Godot 애니메이션 시트로 편집 |
 
