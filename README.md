@@ -87,7 +87,6 @@ HUD에서 체력, 스태미나, 경험치와 스킬 대기시간을 확인할 �
 | Pixel Crawler | Anokolisa · 던전 타일과 소품 | 게임 사용 및 수정 허용, 에셋 자체 판매 제한 · [원작자 페이지](https://anokolisa.itch.io/dungeon-crawler-pixel-art-asset-pack) · [동봉 약관](asset/PixelCrawler/Terms.txt) |
 | 오리지널 적 스프라이트 | 병사, 오크, 악마, 블러드 몬스터 | 프로젝트용으로 AI 이미지 생성 후 Godot 애니메이션 시트로 편집 |
 
-`Audio/Sources/Original`의 음원, `asset/AI_Generated_Effect`와 `asset/GeneratedFX`의 효과 및 위에 열거되지 않은 그래픽은 제작자와 사용 조건을 확인할 기록이 필요합니다. 각 항목의 라이선스는 해당 리소스에 적용되며, 저장소에는 프로젝트 전체에 적용되는 라이선스가 명시되어 있지 않습니다.
 
 ## 프로젝트 구조
 
