@@ -47,6 +47,8 @@
 
 검사는 대시 직후 1초 안에 근접 공격을 맞히면 스태미나를 0.5 회복합니다. 두 직업 모두 무기를 바꿔도 고유 스킬을 유지합니다. [직업과 스킬 상세](Entity/Player/Skills/README.md)
 
+![검사와 궁수 중 한 직업을 고르는 화면](docs/images/class-selection.png)
+
 ### 탐험과 성장
 
 1. **방을 탐험합니다.** 시드에 따라 미리 제작한 방과 복도가 배치됩니다. 기본 구성은 시작방과 보스방을 포함해 7개 방입니다. 전투방에 들어가면 문이 잠기고, 적을 모두 물리치면 문이 열립니다. 일정 확률로 무기 상자도 등장합니다.
@@ -55,6 +57,10 @@
 4. **결과를 확인하고 재도전합니다.** 사망하면 직업, 레벨, 생존 시간, 클리어한 방 수가 표시됩니다. 재도전은 같은 직업과 시드로 1층에서 시작합니다.
 
 [무기 도감](Entity/Items/Weapons/README.md) · [증강 도감](Entity/Player/Augments/README.md) · [보스 패턴](Entity/Enemy/Boss/README.md)
+
+| 전투방 | 레벨업 보상 |
+| --- | --- |
+| ![전투방에 들어선 검사 주변에 적이 나타나는 장면](docs/images/room-combat.png) | ![레벨업 후 증강 카드 세 장 중 하나를 고르는 화면](docs/images/augment-selection.png) |
 
 ![두 자루의 검을 든 데몬 보스 쌍수의 아지노스가 등장하는 장면](docs/images/demon-boss.png)
 
@@ -81,7 +87,7 @@
 | [Entity/Enemy/](Entity/Enemy) · [Entity/Enemy/Boss/](Entity/Enemy/Boss/README.md) | 일반 적의 행동 트리와 보스 패턴 |
 | [UI/](UI) · [Audio/](Audio) | 타이틀, 보상 선택, 게임 오버 화면과 오디오 |
 
-전투만 확인하려면 Godot에서 [CombatSandbox.tscn](Dungeon/Tests/CombatSandbox.tscn)을 열고 `F6`을 누릅니다. 실행 파일을 만들려면 에디터와 같은 버전의 내보내기 템플릿을 설치하고 **프로젝트 → 내보내기 → Windows Desktop** 프리셋을 사용합니다. [내보내기 설정](export_presets.cfg)
+전투를 테스트하려면 Godot에서 [CombatSandbox.tscn](Dungeon/Tests/CombatSandbox.tscn)을 열고 `F6`을 누릅니다.
 
 ## 크레딧
 
