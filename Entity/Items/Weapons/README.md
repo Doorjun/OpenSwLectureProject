@@ -37,4 +37,25 @@
 - **원거리 공격.** 발사 애니메이션에서 투사체를 생성합니다. 투사체 피해와 관통은 무기 설정과 플레이어의 능력치를 사용합니다. [발사체 구현](../../Player/Weapon/Bullet/bullet.gd)
 - **뼈 대도끼 차지.** 최대 2초까지 충전합니다. 충전 중 이동 속도는 평소의 50%이며, 최대 충전 시 공격 배율은 기본의 3배, 범위와 돌진 배율은 해당 무기의 미충전 값 대비 2배입니다. [차지 설정](../../Player/Weapon/Charging/GreatAxeCharge.tres)
 
+## 무기 애니메이션 구성
+
+플레이어의 `AnimationTree`는 몸체의 이동 자세를 처리합니다. 손과 무기 동작은 각 무기 씬의 `AttackAnimationPlayer`에 저장하고, 무기의 `AnimationTree`가 공격 단계에 맞는 클립을 재생합니다. 공격 속도는 무기 클립과 연결된 근접 공격 효과의 재생 속도에 함께 반영됩니다. [기본 무기 씬](../../Player/Weapon/Weapon.tscn) · [공통 무기 코드](../../Player/Weapon/Weapon.gd)
+
+### Godot 에디터에서 공격 동작 만들기
+
+1. **무기 씬을 준비합니다.** 비슷한 무기 씬을 복제하거나 `Weapon.tscn`을 상속합니다. `AttackPivot` 아래 양손 피벗은 조준에 쓰이므로, 동작 키는 `Hand 1`, `Hand 2`의 위치·회전이나 하위 스프라이트의 `frame`에 넣습니다. 대기 자세는 `Idle`에서 맞춥니다.
+2. **공격 클립을 연결합니다.** `AttackAnimationPlayer`의 `attacks` 라이브러리에서 `attack_0`, `attack_1`, `attack_2`를 편집합니다. 무기 상태 머신의 `Attack`, `Attack1`, `Attack2`가 이 클립을 순서대로 참조합니다. `max_combo`는 마지막 단계의 인덱스이므로 2단 공격은 `1`, 3단 공격은 `2`로 설정합니다.
+3. **메서드 호출 트랙을 추가합니다.** 무기 루트를 대상으로 클립 시작에 `key_start_attack`을 넣고, 무기가 닿거나 화살이 떠나는 프레임에 공격 메서드를 배치합니다. `key_end_attack`은 공격 상태를 풀어 다음 입력을 받을 수 있게 합니다. 그 뒤 `key_end_combo`에 도달하면 다음 공격은 첫 단계부터 시작합니다.
+4. **효과와 판정을 맞춥니다.** 근접 무기는 `attack_effect1`부터 `attack_effect3`까지 효과 노드를 연결하고, 대응하는 `key_play_attack_effect1` 등의 메서드를 호출합니다. 효과 씬의 `Area2D.monitoring` 트랙에서 실제 타격 구간을 정합니다. 원거리 무기는 `bullet_spawn_point`를 지정하고 발사 프레임에 `key_shoot_bullet`을 호출합니다. [근접 타격 효과 예시](../../Player/Weapon/AttackEffect/hammer_thrust.tscn)
+
+### 기존 무기에서 확인할 수 있는 예시
+
+| 무기 | 구성 |
+| --- | --- |
+| [나무 망치](../../Player/Weapon/WoodHammer.tscn) | 3단 공격에 찌르기, 휘두르기, 충격파 효과를 각각 연결합니다. 첫 공격은 클립 시작 0.18초에 찌르기 효과를 호출하고, 0.433초에 공격 상태를 해제합니다. |
+| [나무 활](../../Player/Weapon/WoodBow.tscn) | 위치·회전 키와 활 스프라이트의 프레임 키로 활시위를 당기는 동작을 만듭니다. 첫 공격은 0.32초에 한 발, 두 번째 공격은 0.23초와 0.43초에 한 발씩 발사합니다. |
+| [뼈 대도끼](../../Player/Weapon/Great_Axe.tscn) | `ChargedWeapon`이 버튼을 누르는 동안 충전량을 쌓고, 버튼을 놓으면 충전량을 반영해 공격 클립을 재생합니다. [차지 구현](../../Player/Weapon/Charging/ChargedWeapon.gd) |
+
+표의 시간은 클립에 저장된 키 시점입니다. 실제 전투에서는 공격 속도에 따라 달라집니다. 편집 후 [전투 테스트 씬](../../../Dungeon/Tests/CombatSandbox.tscn)에서 손과 무기의 움직임, 타격·발사 시점, 연속 공격, 피격으로 공격이 끊겼을 때의 판정 해제를 확인합니다.
+
 [게임 소개](../../../README.md) · [증강 도감](../../Player/Augments/README.md)
